@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FASTKENO</title>
+    <style>
+        /* ── Reset & Base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0f;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            min-height: 100vh;
+            color: #fff;
+        }
+        .app {
+            max-width: 520px;
+            width: 100%;
+            background: #111118;
+            border-radius: 20px;
+            padding: 16px 14px 20px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid #2a2a3a;
+            position: relative;
+            overflow: hidden;
+        }
+        /* subtle glow */
+        .app::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 160, 20, 0.06), transparent 70%);
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        /* ── Header ── */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #22223a;
+            flex-wrap: wrap;
+            gap: 6px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .header-left {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffa726, #f57c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 160, 20, 0.2);
+        }
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: #aaaac0;
+            letter-spacing: 0.5px;
+            -webkit-text-fill-color: #aaaac0;
+        }
+        .header-id {
+            font-size: 11px;
+            color: #7a7a9a;
+            background: #1a1a2a;
+            padding: 2px 10px;
+            border-radius: 30px;
+            border: 1px solid #2a2a42;
+            font-weight: 500;
+        }
+        .header-time {
+            font-size: 15px;
+            font-weight: 600;
+            color: #d0d0e8;
+            background: #1a1a2a;
+            padding: 2px 12px;
+            border-radius: 30px;
+            border: 1px solid #2a2a42;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin: 12px 0 10px;
+            background: #14141e;
+            border-radius: 40px;
+            padding: 3px;
+            border: 1px solid #24243a;
+            position: relative;
+            z-index: 1;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 7px 0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6a6a8a;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s;
+            letter-spacing: 0.3px;
+            background: transparent;
+            border: none;
+        }
+        .tab.active {
+            background: linear-gradient(135deg, #ffa726, #f57c00);
+            color: #0a0a0f;
+            box-shadow: 0 4px 20px rgba(255, 160, 20, 0.25);
+        }
+        .tab:hover:not(.active) {
+            color: #c0c0e0;
+        }
+
+        /* ── Game Area ── */
+        .game-area {
+            background: #0e0e18;
+            border-radius: 16px;
+            padding: 14px 12px 12px;
+            margin-top: 6px;
+            border: 1px solid #1e1e32;
+            position: relative;
+            z-index: 1;
+        }
+
+        .draw-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            margin-bottom: 6px;
+        }
+        .draw-id {
+            font-size: 13px;
+            font-weight: 600;
+            color: #c0c0e0;
+        }
+        .draw-id span {
+            color: #ffa726;
+        }
+        .draw-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffa726;
+            background: #1a1a2a;
+            padding: 1px 14px;
+            border-radius: 30px;
+            border: 1px solid #ffa72633;
+            letter-spacing: 0.5px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            margin-bottom: 6px;
+        }
+        .info-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #7a7a9a;
+        }
+        .info-left .label {
+            font-weight: 500;
+        }
+        .info-left .badge {
+            color: #d0d0e8;
+            font-weight: 600;
+        }
+        .info-left .user {
+            color: #ffa726;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .info-right {
+            font-size: 12px;
+            color: #7a7a9a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .info-right strong {
+            color: #d0d0e8;
+            font-weight: 600;
+        }
+
+        .choose-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            margin: 6px 0 10px;
+        }
+        .choose-row .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #e0e0f0;
+        }
+        .choose-row .title small {
+            font-weight: 400;
+            color: #7a7a9a;
+            font-size: 11px;
+        }
+        .choose-row .time {
+            font-size: 12px;
+            color: #7a7a9a;
+            background: #1a1a2a;
+            padding: 1px 12px;
+            border-radius: 30px;
+            border: 1px solid #2a2a42;
+        }
+
+        /* ── Selected Numbers ── */
+        .selected-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 0 12px;
+            min-height: 44px;
+            border-bottom: 1px solid #1a1a2a;
+            margin-bottom: 10px;
+        }
+        .selected-numbers .placeholder {
+            font-size: 13px;
+            color: #4a4a6a;
+            font-weight: 400;
+            width: 100%;
+            text-align: center;
+            padding: 4px 0;
+        }
+        .sel-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffa726, #f57c00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0a0a0f;
+            box-shadow: 0 0 16px rgba(255, 160, 20, 0.2);
+            transition: 0.15s;
+            animation: pop 0.2s ease;
+        }
+        @keyframes pop {
+            0% {
+                transform: scale(0.7);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ── Number Grid ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            margin: 6px 0 12px;
+        }
+        .cell {
+            aspect-ratio: 1/1;
+            border-radius: 8px;
+            background: #16162a;
+            border: 1px solid #262642;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #b0b0d0;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+            position: relative;
+        }
+        .cell:hover {
+            background: #1e1e3a;
+            border-color: #3a3a5a;
+            transform: scale(1.02);
+        }
+        .cell.selected {
+            background: linear-gradient(135deg, #ffa726, #f57c00);
+            border-color: #ffa726;
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(255, 160, 20, 0.25);
+            transform: scale(1.02);
+        }
+        .cell.selected:hover {
+            transform: scale(1.05);
+        }
+        .cell.hit {
+            background: linear-gradient(135deg, #66bb6a, #43a047);
+            border-color: #66bb6a;
+            color: #0a0a0f;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.25);
+        }
+        .cell.miss {
+            opacity: 0.4;
+            background: #1a1a2e;
+            border-color: #2a2a42;
+        }
+        .cell.disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+        .cell.disabled:hover {
+            transform: none;
+            background: #16162a;
+            border-color: #262642;
+        }
+        .cell .draw-mark {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffa726;
+            font-size: 8px;
+            font-weight: 800;
+            color: #0a0a0f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(255, 160, 20, 0.4);
+        }
+
+        /* ── Bet Controls ── */
+        .bet-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid #1a1a2a;
+            margin-top: 4px;
+        }
+        .bet-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a0a0c0;
+        }
+        .bet-input-wrap {
+            display: flex;
+            align-items: center;
+            background: #14142a;
+            border: 1px solid #2a2a4a;
+            border-radius: 30px;
+            padding: 0 10px;
+            flex: 1;
+            max-width: 140px;
+        }
+        .bet-input-wrap input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e0e0f0;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 6px 0;
+            width: 100%;
+            font-family: inherit;
+        }
+        .bet-input-wrap input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+        .bet-input-wrap input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .bet-input-wrap .currency {
+            color: #ffa726;
+            font-weight: 700;
+            font-size: 14px;
+            padding-left: 4px;
+        }
+
+        .bet-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+        .btn {
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            background: #1a1a2e;
+            color: #a0a0c0;
+            border: 1px solid #2a2a4a;
+        }
+        .btn:hover {
+            background: #2a2a4a;
+            color: #e0e0f0;
+        }
+        .btn-x2 {
+            background: #1a1a2e;
+            color: #ffa726;
+            border-color: #ffa72644;
+            padding: 7px 14px;
+        }
+        .btn-x2:hover {
+            background: #ffa72622;
+            border-color: #ffa72688;
+        }
+        .btn-max {
+            background: #1a1a2e;
+            color: #7a7a9a;
+            padding: 7px 14px;
+        }
+        .btn-max:hover {
+            background: #2a2a4a;
+        }
+        .btn-bet {
+            background: linear-gradient(135deg, #ffa726, #f57c00);
+            color: #0a0a0f;
+            border: none;
+            padding: 7px 28px;
+            box-shadow: 0 4px 20px rgba(255, 160, 20, 0.2);
+            font-size: 14px;
+        }
+        .btn-bet:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 30px rgba(255, 160, 20, 0.35);
+        }
+        .btn-bet:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-bet:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ── History ── */
+        .history {
+            margin-top: 16px;
+            border-top: 1px solid #1a1a2a;
+            padding-top: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+        .history::-webkit-scrollbar {
+            width: 3px;
+        }
+        .history::-webkit-scrollbar-track {
+            background: #0e0e18;
+        }
+        .history::-webkit-scrollbar-thumb {
+            background: #ffa72666;
+            border-radius: 10px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #a0a0c0;
+            padding: 0 2px;
+        }
+        .history-header span:last-child {
+            color: #6a6a8a;
+            font-weight: 400;
+            font-size: 11px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 6px;
+            border-radius: 8px;
+            background: #0e0e1a;
+            margin-bottom: 3px;
+            border-bottom: 1px solid #16162a;
+            font-size: 12px;
+            transition: 0.1s;
+        }
+        .history-item:hover {
+            background: #141424;
+        }
+        .history-item .h-draw {
+            font-weight: 600;
+            color: #7a7a9a;
+            min-width: 70px;
+            font-size: 11px;
+        }
+        .history-item .h-nums {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            flex: 1;
+        }
+        .history-item .h-nums .h-num {
+            background: #1a1a2e;
+            padding: 1px 7px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0b0d0;
+            border: 1px solid #2a2a42;
+        }
+        .history-item .h-nums .h-num.highlight {
+            background: #ffa72622;
+            border-color: #ffa72666;
+            color: #ffa726;
+        }
+        .history-item .h-status {
+            font-size: 10px;
+            font-weight: 700;
+            color: #4a4a6a;
+            min-width: 40px;
+            text-align: right;
+        }
+        .history-item .h-status.win {
+            color: #66bb6a;
+        }
+        .history-item .h-status.lose {
+            color: #ef5350;
+        }
+
+        .history-empty {
+            text-align: center;
+            color: #4a4a6a;
+            font-size: 13px;
+            padding: 20px 0;
+        }
+
+        /* ── Toast ── */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1a1a2e;
+            border: 1px solid #ffa72666;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e0e0f0;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+            z-index: 999;
+            max-width: 90%;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast .highlight {
+            color: #ffa726;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 440px) {
+            .app {
+                padding: 12px 8px 16px;
+                border-radius: 14px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .header-id {
+                font-size: 9px;
+                padding: 1px 8px;
+            }
+            .header-time {
+                font-size: 12px;
+                padding: 1px 10px;
+            }
+            .cell {
+                font-size: 12px;
+                border-radius: 6px;
+            }
+            .grid {
+                gap: 4px;
+            }
+            .sel-num {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+            .bet-input-wrap {
+                max-width: 100px;
+            }
+            .bet-input-wrap input {
+                font-size: 13px;
+            }
+            .btn {
+                font-size: 11px;
+                padding: 5px 12px;
+            }
+            .btn-bet {
+                padding: 5px 18px;
+                font-size: 12px;
+            }
+            .history-item .h-draw {
+                min-width: 55px;
+                font-size: 10px;
+            }
+            .history-item .h-nums .h-num {
+                font-size: 10px;
+                padding: 0 5px;
+            }
+            .tab {
+                font-size: 10px;
+                padding: 5px 0;
+            }
+            .choose-row .title {
+                font-size: 12px;
+            }
+            .draw-id {
+                font-size: 11px;
+            }
+            .draw-status {
+                font-size: 10px;
+                padding: 0 10px;
+            }
+            .info-left {
+                font-size: 10px;
+                gap: 6px;
+            }
+            .info-right {
+                font-size: 10px;
+            }
+            .selected-numbers {
+                gap: 4px;
+                padding: 4px 0 8px;
+                min-height: 34px;
+            }
+        }
+        @media (max-width: 380px) {
+            .grid {
+                gap: 3px;
+            }
+            .cell {
+                font-size: 10px;
+                border-radius: 4px;
+            }
+            .sel-num {
+                width: 26px;
+                height: 26px;
+                font-size: 10px;
+            }
+            .bet-row {
+                gap: 6px;
+            }
+            .bet-actions {
+                gap: 4px;
+            }
+            .btn {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+            .btn-bet {
+                padding: 4px 14px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <span class="logo">FASTKENO</span>
+                <span class="logo-sub">18ETR</span>
+                <span class="header-id">ID:883406411</span>
+            </div>
+            <span class="header-time" id="headerTime">00:22</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active">RESULTS</button>
+            <button class="tab">STATISTICS</button>
+            <button class="tab">LEADERS</button>
+            <button class="tab">GAME</button>
+            <button class="tab">HISTORY</button>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area">
+
+            <!-- Draw ID + Status -->
+            <div class="draw-row">
+                <div class="draw-id">DrawID <span id="currentDrawId">883406411</span></div>
+                <div class="draw-status" id="drawStatus">● WAIT</div>
+            </div>
+
+            <!-- Info row -->
+            <div class="info-row">
+                <div class="info-left">
+                    <span class="label">All</span><span class="badge">1443</span>
+                    <span class="label">My Tickets</span><span class="badge">0</span>
+                    <span class="label">My Bets</span><span class="badge" id="myBets">0</span>
+                    <span class="user">6***d</span>
+                </div>
+                <div class="info-right">
+                    <span>Balance</span> <strong id="balanceDisplay">1,000</strong>
+                </div>
+            </div>
+
+            <!-- Choose -->
+            <div class="choose-row">
+                <div class="title">Choose <small>10 numbers</small></div>
+                <div class="time" id="gameTime">23:40:05</div>
+            </div>
+
+            <!-- Selected Numbers -->
+            <div class="selected-numbers" id="selectedNumbers">
+                <div class="placeholder">— pick up to 10 numbers —</div>
+            </div>
+
+            <!-- Grid 1–80 -->
+            <div class="grid" id="numberGrid"></div>
+
+            <!-- Bet Controls -->
+            <div class="bet-row">
+                <span class="bet-label">Bet</span>
+                <div class="bet-input-wrap">
+                    <input type="number" id="betInput" value="200" min="10" step="10" />
+                    <span class="currency">¢</span>
+                </div>
+                <div class="bet-actions">
+                    <button class="btn btn-x2" id="btnX2">×2</button>
+                    <button class="btn btn-max" id="btnMax">MAX</button>
+                    <button class="btn btn-bet" id="btnBet">BET</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History -->
+        <div class="history" id="historyContainer">
+            <div class="history-header">
+                <span>📋 History</span>
+                <span id="historyCount">0 draws</span>
+            </div>
+            <div id="historyList">
+                <div class="history-empty">No draws yet — place your bet!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  STATE
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const state = {
+            selected: [], // up to 10 numbers
+            bet: 200,
+            balance: 1000,
+            drawHistory: [], // [{drawId, numbers, won, bet, payout}]
+            isDrawing: false,
+            drawId: 883406411,
+            gameTime: new Date(),
+        };
+
+        const MAX_SELECT = 10;
+        const TOTAL_NUMBERS = 80;
+
+        // DOM refs
+        const gridEl = document.getElementById('numberGrid');
+        const selectedEl = document.getElementById('selectedNumbers');
+        const betInput = document.getElementById('betInput');
+        const btnBet = document.getElementById('btnBet');
+        const btnX2 = document.getElementById('btnX2');
+        const btnMax = document.getElementById('btnMax');
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const myBetsEl = document.getElementById('myBets');
+        const drawStatus = document.getElementById('drawStatus');
+        const currentDrawId = document.getElementById('currentDrawId');
+        const gameTimeEl = document.getElementById('gameTime');
+        const headerTimeEl = document.getElementById('headerTime');
+        const historyList = document.getElementById('historyList');
+        const historyCount = document.getElementById('historyCount');
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  HELPERS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function formatTime(d) {
+            return d.toTimeString().slice(0, 8);
+        }
+
+        function formatDate(d) {
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            const ss = String(d.getSeconds()).padStart(2, '0');
+            return `${hh}:${mm}:${ss}`;
+        }
+
+        function randomDrawId() {
+            return String(883400000 + Math.floor(Math.random() * 1000000));
+        }
+
+        function generateDrawNumbers(count = 10) {
+            const pool = Array.from({ length: TOTAL_NUMBERS }, (_, i) => i + 1);
+            const result = [];
+            for (let i = 0; i < count; i++) {
+                const idx = Math.floor(Math.random() * pool.length);
+                result.push(pool.splice(idx, 1)[0]);
+            }
+            return result.sort((a, b) => a - b);
+        }
+
+        function getPayout(matches, bet) {
+            // simplified keno paytable
+            const table = {
+                0: 0,
+                1: 0,
+                2: 0,
+                3: 1,
+                4: 2,
+                5: 5,
+                6: 15,
+                7: 50,
+                8: 150,
+                9: 500,
+                10: 1000,
+            };
+            const mult = table[matches] || 0;
+            return bet * mult;
+        }
+
+        function formatCurrency(v) {
+            return v.toLocaleString();
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  RENDER GRID
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderGrid(hitNumbers = [], missNumbers = []) {
+            gridEl.innerHTML = '';
+            const isResult = hitNumbers.length > 0 || missNumbers.length > 0;
+
+            for (let i = 1; i <= TOTAL_NUMBERS; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.textContent = i;
+                cell.dataset.num = i;
+
+                const isSelected = state.selected.includes(i);
+                const isHit = hitNumbers.includes(i);
+                const isMiss = missNumbers.includes(i);
+
+                if (isResult) {
+                    if (isHit) {
+                        cell.classList.add('hit');
+                        // show match count badge
+                        const badge = document.createElement('span');
+                        badge.className = 'draw-mark';
+                        const idx = hitNumbers.indexOf(i);
+                        badge.textContent = idx + 1;
+                        cell.appendChild(badge);
+                    } else if (isMiss) {
+                        cell.classList.add('miss');
+                    }
+                    cell.classList.add('disabled');
+                } else {
+                    if (isSelected) {
+                        cell.classList.add('selected');
+                    }
+                    cell.addEventListener('click', () => handleCellClick(i));
+                }
+
+                gridEl.appendChild(cell);
+            }
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  SELECTION
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function handleCellClick(num) {
+            if (state.isDrawing) return;
+            const idx = state.selected.indexOf(num);
+            if (idx !== -1) {
+                state.selected.splice(idx, 1);
+            } else {
+                if (state.selected.length >= MAX_SELECT) {
+                    showToast(`Max ${MAX_SELECT} numbers selected`);
+                    return;
+                }
+                state.selected.push(num);
+            }
+            updateUI();
+        }
+
+        function updateSelectedDisplay() {
+            selectedEl.innerHTML = '';
+            if (state.selected.length === 0) {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'placeholder';
+                placeholder.textContent = '— pick up to 10 numbers —';
+                selectedEl.appendChild(placeholder);
+                return;
+            }
+            // show in order selected
+            state.selected.forEach(n => {
+                const span = document.createElement('span');
+                span.className = 'sel-num';
+                span.textContent = n;
+                selectedEl.appendChild(span);
+            });
+        }
+
+        function updateUI() {
+            updateSelectedDisplay();
+            renderGrid();
+            balanceDisplay.textContent = formatCurrency(state.balance);
+            myBetsEl.textContent = state.selected.length;
+            betInput.value = state.bet;
+            btnBet.disabled = state.selected.length === 0 || state.isDrawing;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  BET CONTROLS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function updateBet(value) {
+            let v = parseInt(value) || 0;
+            if (v < 10) v = 10;
+            if (v > state.balance) v = state.balance;
+            state.bet = v;
+            betInput.value = v;
+        }
+
+        betInput.addEventListener('change', () => {
+            updateBet(betInput.value);
+        });
+        betInput.addEventListener('input', () => {
+            const v = parseInt(betInput.value) || 0;
+            if (v >= 10 && v <= state.balance) {
+                state.bet = v;
+            }
+        });
+
+        btnX2.addEventListener('click', () => {
+            const newVal = Math.min(state.bet * 2, state.balance);
+            updateBet(newVal);
+        });
+
+        btnMax.addEventListener('click', () => {
+            updateBet(state.balance);
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  DRAW
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        btnBet.addEventListener('click', performDraw);
+
+        function performDraw() {
+            if (state.isDrawing) return;
+            if (state.selected.length === 0) {
+                showToast('Select at least 1 number');
+                return;
+            }
+            if (state.bet < 10) {
+                showToast('Minimum bet is 10');
+                return;
+            }
+            if (state.bet > state.balance) {
+                showToast('Insufficient balance');
+                return;
+            }
+
+            state.isDrawing = true;
+            btnBet.disabled = true;
+            drawStatus.textContent = '● DRAWING...';
+            drawStatus.style.color = '#ffa726';
+
+            // deduct bet
+            state.balance -= state.bet;
+            balanceDisplay.textContent = formatCurrency(state.balance);
+
+            // generate draw
+            const drawNumbers = generateDrawNumbers(10);
+            const selectedCopy = [...state.selected];
+            const matches = selectedCopy.filter(n => drawNumbers.includes(n));
+            const hitNumbers = matches;
+            const missNumbers = selectedCopy.filter(n => !drawNumbers.includes(n));
+
+            const payout = getPayout(matches.length, state.bet);
+            const won = payout > 0;
+
+            if (won) {
+                state.balance += payout;
+                balanceDisplay.textContent = formatCurrency(state.balance);
+            }
+
+            // update draw ID
+            const newId = randomDrawId();
+            state.drawId = newId;
+            currentDrawId.textContent = newId;
+
+            // update time
+            const now = new Date();
+            state.gameTime = now;
+            gameTimeEl.textContent = formatTime(now);
+            headerTimeEl.textContent = formatTime(now);
+
+            // show result on grid
+            renderGrid(hitNumbers, missNumbers);
+
+            // show selected with result
+            selectedEl.innerHTML = '';
+            selectedCopy.forEach(n => {
+                const span = document.createElement('span');
+                span.className = 'sel-num';
+                if (hitNumbers.includes(n)) {
+                    span.style.background = 'linear-gradient(135deg, #66bb6a, #43a047)';
+                } else {
+                    span.style.background = '#3a3a5a';
+                    span.style.color = '#7a7a9a';
+                }
+                span.textContent = n;
+                selectedEl.appendChild(span);
+            });
+
+            // add to history
+            const historyEntry = {
+                drawId: newId,
+                numbers: drawNumbers,
+                selected: selectedCopy,
+                matches: matches.length,
+                bet: state.bet,
+                payout: payout,
+                won: won,
+                time: now,
+            };
+            state.drawHistory.unshift(historyEntry);
+            renderHistory();
+
+            // status
+            if (won) {
+                drawStatus.textContent = `✅ WON ${formatCurrency(payout)}`;
+                drawStatus.style.color = '#66bb6a';
+                showToast(`🎉 You won ${formatCurrency(payout)}! (${matches.length} matches)`);
+            } else {
+                drawStatus.textContent = '❌ LOSE';
+                drawStatus.style.color = '#ef5350';
+                showToast(`😔 No matches. Better luck next time!`);
+            }
+
+            // clear selection after a moment
+            setTimeout(() => {
+                state.selected = [];
+                state.isDrawing = false;
+                drawStatus.textContent = '● WAIT';
+                drawStatus.style.color = '#ffa726';
+                btnBet.disabled = false;
+                // reset grid
+                renderGrid();
+                updateSelectedDisplay();
+                myBetsEl.textContent = '0';
+                // update bet if needed
+                if (state.bet > state.balance) {
+                    updateBet(state.balance);
+                }
+                balanceDisplay.textContent = formatCurrency(state.balance);
+            }, 2500);
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  HISTORY
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderHistory() {
+            if (state.drawHistory.length === 0) {
+                historyList.innerHTML = '<div class="history-empty">No draws yet — place your bet!</div>';
+                historyCount.textContent = '0 draws';
+                return;
+            }
+
+            let html = '';
+            state.drawHistory.forEach((entry, idx) => {
+                const statusClass = entry.won ? 'win' : 'lose';
+                const statusText = entry.won ? `+${formatCurrency(entry.payout)}` : '−';
+                const timeStr = formatTime(entry.time);
+
+                html += `
+                        <div class="history-item">
+                            <div class="h-draw">#${entry.drawId.slice(-6)}</div>
+                            <div class="h-nums">
+                                ${entry.numbers.map(n => {
+                                    const isHighlight = entry.selected.includes(n);
+                                    return `<span class="h-num ${isHighlight ? 'highlight' : ''}">${n}</span>`;
+                                }).join('')}
+                            </div>
+                            <div class="h-status ${statusClass}">${statusText}</div>
+                        </div>
+                    `;
+            });
+
+            historyList.innerHTML = html;
+            historyCount.textContent = `${state.drawHistory.length} draws`;
+
+            // scroll to top
+            const container = document.getElementById('historyContainer');
+            container.scrollTop = 0;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  TOAST
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.innerHTML = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 3000);
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  CLOCK
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function updateClock() {
+            const now = new Date();
+            headerTimeEl.textContent = formatTime(now);
+        }
+        setInterval(updateClock, 1000);
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  INIT
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function init() {
+            // seed some history for demo
+            for (let i = 0; i < 6; i++) {
+                const nums = generateDrawNumbers(10);
+                const sel = nums.slice(0, 3 + Math.floor(Math.random() * 4));
+                const matches = sel.filter(n => nums.includes(n));
+                const bet = 100 + Math.floor(Math.random() * 300);
+                const payout = getPayout(matches.length, bet);
+                state.drawHistory.push({
+                    drawId: randomDrawId(),
+                    numbers: nums,
+                    selected: sel,
+                    matches: matches.length,
+                    bet: bet,
+                    payout: payout,
+                    won: payout > 0,
+                    time: new Date(Date.now() - i * 60000 - Math.random() * 30000),
+                });
+            }
+            state.balance = 1000;
+            state.bet = 200;
+            state.selected = [];
+            updateUI();
+            renderHistory();
+            gameTimeEl.textContent = formatTime(new Date());
+            headerTimeEl.textContent = formatTime(new Date());
+            currentDrawId.textContent = state.drawId;
+
+            // tab switching (just UI)
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        init();
+    </script>
+
+</body>
+</html>
