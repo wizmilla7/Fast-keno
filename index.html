@@ -2,1220 +2,2546 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FASTKENO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Civil Service Exam Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        /* ── Reset & Base ── */
+        /* ───── RESET & BASE ───── */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            background: #0a0a0f;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
+            font-family: 'Inter', -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f4f8;
+            color: #1a2332;
+            line-height: 1.6;
             padding: 12px;
             min-height: 100vh;
-            color: #fff;
         }
-        .app {
-            max-width: 520px;
-            width: 100%;
-            background: #111118;
-            border-radius: 20px;
-            padding: 16px 14px 20px;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8);
-            border: 1px solid #2a2a3a;
-            position: relative;
-            overflow: hidden;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
-        /* subtle glow */
-        .app::before {
-            content: '';
-            position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(255, 160, 20, 0.06), transparent 70%);
-            pointer-events: none;
-            border-radius: 50%;
+        .hidden {
+            display: none !important;
         }
 
-        /* ── Header ── */
-        .header {
+        /* ───── APP CONTAINER ───── */
+        .app {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ───── CARDS ───── */
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(26, 35, 50, 0.08);
+            border: 1px solid #e8edf2;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a2332;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #22223a;
-            flex-wrap: wrap;
-            gap: 6px 0;
-            position: relative;
-            z-index: 1;
-        }
-        .header-left {
-            display: flex;
-            align-items: baseline;
             gap: 10px;
-            flex-wrap: wrap;
+            margin-bottom: 8px;
         }
-        .logo {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            background: linear-gradient(135deg, #ffa726, #f57c00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 30px rgba(255, 160, 20, 0.2);
-        }
-        .logo-sub {
-            font-size: 12px;
-            font-weight: 700;
-            color: #aaaac0;
-            letter-spacing: 0.5px;
-            -webkit-text-fill-color: #aaaac0;
-        }
-        .header-id {
-            font-size: 11px;
-            color: #7a7a9a;
-            background: #1a1a2a;
-            padding: 2px 10px;
-            border-radius: 30px;
-            border: 1px solid #2a2a42;
-            font-weight: 500;
-        }
-        .header-time {
-            font-size: 15px;
-            font-weight: 600;
-            color: #d0d0e8;
-            background: #1a1a2a;
-            padding: 2px 12px;
-            border-radius: 30px;
-            border: 1px solid #2a2a42;
-            letter-spacing: 0.5px;
+        .card-desc {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 16px;
         }
 
-        /* ── Tabs ── */
-        .tabs {
+        /* ───── NAV ───── */
+        .nav-bar {
             display: flex;
-            gap: 0;
-            margin: 12px 0 10px;
-            background: #14141e;
-            border-radius: 40px;
-            padding: 3px;
-            border: 1px solid #24243a;
-            position: relative;
-            z-index: 1;
+            justify-content: space-between;
+            align-items: center;
+            background: #1a2332;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .tab {
-            flex: 1;
-            text-align: center;
-            padding: 7px 0;
-            font-size: 12px;
-            font-weight: 600;
-            color: #6a6a8a;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.25s;
-            letter-spacing: 0.3px;
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .nav-brand i {
+            color: #2563eb;
+            font-size: 22px;
+        }
+        .nav-brand span {
+            color: #2563eb;
+        }
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .nav-links button {
             background: transparent;
             border: none;
-        }
-        .tab.active {
-            background: linear-gradient(135deg, #ffa726, #f57c00);
-            color: #0a0a0f;
-            box-shadow: 0 4px 20px rgba(255, 160, 20, 0.25);
-        }
-        .tab:hover:not(.active) {
-            color: #c0c0e0;
-        }
-
-        /* ── Game Area ── */
-        .game-area {
-            background: #0e0e18;
-            border-radius: 16px;
-            padding: 14px 12px 12px;
-            margin-top: 6px;
-            border: 1px solid #1e1e32;
-            position: relative;
-            z-index: 1;
-        }
-
-        .draw-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 4px 8px;
-            margin-bottom: 6px;
-        }
-        .draw-id {
-            font-size: 13px;
+            color: #94a3b8;
+            padding: 6px 14px;
+            border-radius: 8px;
             font-weight: 600;
-            color: #c0c0e0;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
         }
-        .draw-id span {
-            color: #ffa726;
+        .nav-links button:hover {
+            background: #2a3a4f;
+            color: #fff;
         }
-        .draw-status {
-            font-size: 12px;
-            font-weight: 700;
-            color: #ffa726;
-            background: #1a1a2a;
-            padding: 1px 14px;
-            border-radius: 30px;
-            border: 1px solid #ffa72633;
-            letter-spacing: 0.5px;
+        .nav-links button.active {
+            background: #2563eb;
+            color: #fff;
         }
 
-        .info-row {
-            display: flex;
-            justify-content: space-between;
+        /* ───── BUTTONS ───── */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 4px 8px;
-            margin-bottom: 6px;
+            gap: 8px;
+            font-family: inherit;
         }
-        .info-left {
+        .btn-primary {
+            background: #1a2332;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #0f1520;
+        }
+        .btn-blue {
+            background: #2563eb;
+            color: #fff;
+        }
+        .btn-blue:hover {
+            background: #1a4fc7;
+        }
+        .btn-green {
+            background: #059669;
+            color: #fff;
+        }
+        .btn-green:hover {
+            background: #047857;
+        }
+        .btn-red {
+            background: #dc2626;
+            color: #fff;
+        }
+        .btn-red:hover {
+            background: #b91c1c;
+        }
+        .btn-outline {
+            background: transparent;
+            color: #1a2332;
+            border: 2px solid #dce3ec;
+        }
+        .btn-outline:hover {
+            background: #e8edf2;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ───── FORM ───── */
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #1a2332;
+            margin-bottom: 4px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dce3ec;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            background: #f8fafc;
+            font-family: inherit;
+        }
+        .form-input:focus {
+            border-color: #2563eb;
+            outline: none;
+            background: #fff;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .input-hint {
+            font-size: 12px;
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* ───── STATS GRID ───── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 12px;
-            color: #7a7a9a;
+            border: 1px solid #e8edf2;
+            box-shadow: 0 2px 8px rgba(26, 35, 50, 0.04);
         }
-        .info-left .label {
-            font-weight: 500;
-        }
-        .info-left .badge {
-            color: #d0d0e8;
-            font-weight: 600;
-        }
-        .info-left .user {
-            color: #ffa726;
-            font-weight: 700;
-            font-size: 13px;
-        }
-        .info-right {
-            font-size: 12px;
-            color: #7a7a9a;
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
         }
-        .info-right strong {
-            color: #d0d0e8;
-            font-weight: 600;
+        .stat-blue .stat-icon {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .stat-green .stat-icon {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .stat-gold .stat-icon {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .stat-purple .stat-icon {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        .stat-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a2332;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 500;
         }
 
-        .choose-row {
+        /* ───── EXAM ───── */
+        .exam-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 4px 8px;
-            margin: 6px 0 10px;
-        }
-        .choose-row .title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #e0e0f0;
-        }
-        .choose-row .title small {
-            font-weight: 400;
-            color: #7a7a9a;
-            font-size: 11px;
-        }
-        .choose-row .time {
-            font-size: 12px;
-            color: #7a7a9a;
-            background: #1a1a2a;
-            padding: 1px 12px;
-            border-radius: 30px;
-            border: 1px solid #2a2a42;
-        }
-
-        /* ── Selected Numbers ── */
-        .selected-numbers {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            padding: 8px 0 12px;
-            min-height: 44px;
-            border-bottom: 1px solid #1a1a2a;
-            margin-bottom: 10px;
-        }
-        .selected-numbers .placeholder {
-            font-size: 13px;
-            color: #4a4a6a;
-            font-weight: 400;
-            width: 100%;
-            text-align: center;
-            padding: 4px 0;
-        }
-        .sel-num {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #ffa726, #f57c00);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 700;
-            color: #0a0a0f;
-            box-shadow: 0 0 16px rgba(255, 160, 20, 0.2);
-            transition: 0.15s;
-            animation: pop 0.2s ease;
-        }
-        @keyframes pop {
-            0% {
-                transform: scale(0.7);
-                opacity: 0.4;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* ── Number Grid ── */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 5px;
-            margin: 6px 0 12px;
-        }
-        .cell {
-            aspect-ratio: 1/1;
-            border-radius: 8px;
-            background: #16162a;
-            border: 1px solid #262642;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 600;
-            color: #b0b0d0;
-            cursor: pointer;
-            transition: all 0.15s;
-            user-select: none;
-            position: relative;
-        }
-        .cell:hover {
-            background: #1e1e3a;
-            border-color: #3a3a5a;
-            transform: scale(1.02);
-        }
-        .cell.selected {
-            background: linear-gradient(135deg, #ffa726, #f57c00);
-            border-color: #ffa726;
-            color: #0a0a0f;
-            box-shadow: 0 0 20px rgba(255, 160, 20, 0.25);
-            transform: scale(1.02);
-        }
-        .cell.selected:hover {
-            transform: scale(1.05);
-        }
-        .cell.hit {
-            background: linear-gradient(135deg, #66bb6a, #43a047);
-            border-color: #66bb6a;
-            color: #0a0a0f;
-            box-shadow: 0 0 20px rgba(76, 175, 80, 0.25);
-        }
-        .cell.miss {
-            opacity: 0.4;
-            background: #1a1a2e;
-            border-color: #2a2a42;
-        }
-        .cell.disabled {
-            cursor: default;
-            opacity: 0.5;
-        }
-        .cell.disabled:hover {
-            transform: none;
-            background: #16162a;
-            border-color: #262642;
-        }
-        .cell .draw-mark {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #ffa726;
-            font-size: 8px;
-            font-weight: 800;
-            color: #0a0a0f;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 10px rgba(255, 160, 20, 0.4);
-        }
-
-        /* ── Bet Controls ── */
-        .bet-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding-top: 8px;
-            border-top: 1px solid #1a1a2a;
-            margin-top: 4px;
-        }
-        .bet-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #a0a0c0;
-        }
-        .bet-input-wrap {
-            display: flex;
-            align-items: center;
-            background: #14142a;
-            border: 1px solid #2a2a4a;
-            border-radius: 30px;
-            padding: 0 10px;
-            flex: 1;
-            max-width: 140px;
-        }
-        .bet-input-wrap input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #e0e0f0;
-            font-size: 15px;
-            font-weight: 700;
-            padding: 6px 0;
-            width: 100%;
-            font-family: inherit;
-        }
-        .bet-input-wrap input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-        }
-        .bet-input-wrap input[type="number"] {
-            -moz-appearance: textfield;
-        }
-        .bet-input-wrap .currency {
-            color: #ffa726;
-            font-weight: 700;
-            font-size: 14px;
-            padding-left: 4px;
-        }
-
-        .bet-actions {
-            display: flex;
             gap: 8px;
-            flex-wrap: wrap;
-            margin-left: auto;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8edf2;
+            margin-bottom: 12px;
         }
-        .btn {
-            padding: 7px 18px;
-            border-radius: 30px;
-            font-size: 13px;
+        .exam-header .candidate {
+            font-size: 14px;
+            color: #64748b;
+        }
+        .exam-header .candidate strong {
+            color: #1a2332;
+        }
+        .timer {
+            font-family: ui-monospace, Menlo, monospace;
+            font-size: 28px;
             font-weight: 700;
-            border: none;
+            background: #1a2332;
+            color: #fff;
+            padding: 4px 18px;
+            border-radius: 10px;
+            min-width: 90px;
+            text-align: center;
+        }
+        .timer.warn {
+            background: #dc2626;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .progress-container {
+            background: #e8edf2;
+            border-radius: 8px;
+            height: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 8px;
+        }
+        .progress-text {
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 8px 0 12px;
+        }
+        .qnav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 2px solid #dce3ec;
+            background: #f8fafc;
+            color: #1a2332;
+            font-weight: 600;
+            font-size: 13px;
             cursor: pointer;
             transition: all 0.2s;
-            letter-spacing: 0.3px;
-            background: #1a1a2e;
-            color: #a0a0c0;
-            border: 1px solid #2a2a4a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            padding: 0;
         }
-        .btn:hover {
-            background: #2a2a4a;
-            color: #e0e0f0;
+        .qnav-btn:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
         }
-        .btn-x2 {
-            background: #1a1a2e;
-            color: #ffa726;
-            border-color: #ffa72644;
-            padding: 7px 14px;
+        .qnav-btn.active {
+            border-color: #2563eb;
+            background: #2563eb;
+            color: #fff;
         }
-        .btn-x2:hover {
-            background: #ffa72622;
-            border-color: #ffa72688;
+        .qnav-btn.answered {
+            background: #059669;
+            border-color: #059669;
+            color: #fff;
         }
-        .btn-max {
-            background: #1a1a2e;
-            color: #7a7a9a;
-            padding: 7px 14px;
-        }
-        .btn-max:hover {
-            background: #2a2a4a;
-        }
-        .btn-bet {
-            background: linear-gradient(135deg, #ffa726, #f57c00);
-            color: #0a0a0f;
-            border: none;
-            padding: 7px 28px;
-            box-shadow: 0 4px 20px rgba(255, 160, 20, 0.2);
-            font-size: 14px;
-        }
-        .btn-bet:hover {
-            transform: scale(1.03);
-            box-shadow: 0 6px 30px rgba(255, 160, 20, 0.35);
-        }
-        .btn-bet:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-        .btn-bet:disabled:hover {
-            transform: none;
-            box-shadow: none;
+        .qnav-btn.answered.active {
+            background: #2563eb;
+            border-color: #2563eb;
         }
 
-        /* ── History ── */
-        .history {
-            margin-top: 16px;
-            border-top: 1px solid #1a1a2a;
-            padding-top: 12px;
-            max-height: 280px;
-            overflow-y: auto;
-            position: relative;
-            z-index: 1;
+        .question-block {
+            padding: 16px 0;
+            border-top: 1px solid #e8edf2;
         }
-        .history::-webkit-scrollbar {
-            width: 3px;
+        .question-block:first-of-type {
+            border-top: none;
         }
-        .history::-webkit-scrollbar-track {
-            background: #0e0e18;
-        }
-        .history::-webkit-scrollbar-thumb {
-            background: #ffa72666;
-            border-radius: 10px;
-        }
-
-        .history-header {
+        .q-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #a0a0c0;
-            padding: 0 2px;
+            flex-wrap: wrap;
+            gap: 4px;
         }
-        .history-header span:last-child {
-            color: #6a6a8a;
-            font-weight: 400;
-            font-size: 11px;
+        .q-num {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .q-status {
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .q-status.answered {
+            color: #059669;
+        }
+        .q-text {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            line-height: 1.5;
         }
 
-        .history-item {
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 2px solid #e8edf2;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafcff;
+        }
+        .option:hover {
+            background: #f0f7ff;
+            border-color: #b0c8e8;
+        }
+        .option input[type="radio"] {
+            margin-top: 3px;
+            accent-color: #2563eb;
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .option .letter {
+            font-weight: 700;
+            color: #1a2332;
+            min-width: 22px;
+        }
+        .option .text {
+            flex: 1;
+        }
+        .option.correct-show {
+            background: #ecfdf5 !important;
+            border-color: #10b981 !important;
+        }
+        .option.wrong-show {
+            background: #fef2f2 !important;
+            border-color: #ef4444 !important;
+        }
+        .option .badge {
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .badge-ok {
+            background: #10b981;
+            color: #fff;
+        }
+        .badge-bad {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .q-nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ───── RESULTS ───── */
+        .result-hero {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .result-hero .score-big {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1a2332;
+        }
+        .result-hero .percent-big {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .result-hero .percent-big.pass {
+            color: #059669;
+        }
+        .result-hero .percent-big.fail {
+            color: #dc2626;
+        }
+        .result-badge {
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 8px 0;
+        }
+        .result-badge.pass {
+            background: #059669;
+            color: #fff;
+        }
+        .result-badge.fail {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        /* ───── CERTIFICATE ───── */
+        .certificate {
+            background: #ffffff;
+            border: 8px double #1a2332;
+            padding: 30px 20px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .certificate .seal {
+            font-size: 48px;
+            margin-bottom: 6px;
+        }
+        .certificate h1 {
+            font-size: 30px;
+            color: #1a2332;
+            margin: 6px 0;
+            font-family: 'Times New Roman', serif;
+        }
+        .certificate .recipient {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 10px 0;
+            border-bottom: 2px solid #1a2332;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .certificate .score-display {
+            font-size: 40px;
+            font-weight: 800;
+            color: #1a2332;
+            margin: 12px 0;
+        }
+        .certificate .sig-line {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0 12px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .certificate .sig-line .line {
+            width: 140px;
+            border-bottom: 1px solid #1a2332;
+            margin: 0 auto 4px;
+        }
+        .certificate .footer {
+            margin-top: 20px;
+            border-top: 1px solid #e8edf2;
+            padding-top: 14px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .certificate .footer .cert-id {
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+
+        /* ───── HISTORY / SEARCH ───── */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .search-box input {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border: 2px solid #dce3ec;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f8fafc;
+            font-family: inherit;
+        }
+        .search-box input:focus {
+            border-color: #2563eb;
+            outline: none;
+            background: #fff;
+        }
+        .search-box .btn {
+            flex-shrink: 0;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .results-table th,
+        .results-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf2;
+        }
+        .results-table th {
+            background: #f0f4f8;
+            color: #1a2332;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .results-table tr:hover td {
+            background: #f8fafc;
+        }
+        .status-badge {
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .status-badge.pass {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .status-badge.fail {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        .score-bar-wrap {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 5px 6px;
-            border-radius: 8px;
-            background: #0e0e1a;
-            margin-bottom: 3px;
-            border-bottom: 1px solid #16162a;
-            font-size: 12px;
-            transition: 0.1s;
         }
-        .history-item:hover {
-            background: #141424;
-        }
-        .history-item .h-draw {
-            font-weight: 600;
-            color: #7a7a9a;
-            min-width: 70px;
-            font-size: 11px;
-        }
-        .history-item .h-nums {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 3px;
+        .score-bar-track {
             flex: 1;
-        }
-        .history-item .h-nums .h-num {
-            background: #1a1a2e;
-            padding: 1px 7px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #b0b0d0;
-            border: 1px solid #2a2a42;
-        }
-        .history-item .h-nums .h-num.highlight {
-            background: #ffa72622;
-            border-color: #ffa72666;
-            color: #ffa726;
-        }
-        .history-item .h-status {
-            font-size: 10px;
-            font-weight: 700;
-            color: #4a4a6a;
+            height: 5px;
+            border-radius: 3px;
+            background: #e8edf2;
+            overflow: hidden;
             min-width: 40px;
-            text-align: right;
         }
-        .history-item .h-status.win {
-            color: #66bb6a;
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
         }
-        .history-item .h-status.lose {
-            color: #ef5350;
-        }
-
-        .history-empty {
-            text-align: center;
-            color: #4a4a6a;
-            font-size: 13px;
-            padding: 20px 0;
-        }
-
-        /* ── Toast ── */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(80px);
-            background: #1a1a2e;
-            border: 1px solid #ffa72666;
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-size: 14px;
+        .score-bar-text {
             font-weight: 600;
-            color: #e0e0f0;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
-            opacity: 0;
-            transition: all 0.4s ease;
-            pointer-events: none;
-            z-index: 999;
-            max-width: 90%;
-            text-align: center;
-            backdrop-filter: blur(8px);
-        }
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        .toast .highlight {
-            color: #ffa726;
+            font-size: 12px;
+            min-width: 38px;
         }
 
-        /* ── Responsive ── */
-        @media (max-width: 440px) {
-            .app {
-                padding: 12px 8px 16px;
-                border-radius: 14px;
+        .empty-state {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .empty-state i {
+            font-size: 40px;
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .empty-state h3 {
+            margin: 4px 0;
+            font-size: 16px;
+        }
+        .empty-state p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0 12px;
+        }
+        .section-header h2 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ───── FEATURES GRID ───── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .feature-card {
+            background: #fff;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e8edf2;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 35, 50, 0.08);
+        }
+        .feature-card .fi {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: 0 auto 8px;
+        }
+        .feature-card h4 {
+            font-size: 14px;
+            margin: 0 0 4px;
+        }
+        .feature-card p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
             }
-            .logo {
+            .card {
+                padding: 14px 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 10px 12px;
+            }
+            .stat-number {
                 font-size: 18px;
             }
-            .header-id {
-                font-size: 9px;
-                padding: 1px 8px;
+            .nav-bar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 10px 14px;
             }
-            .header-time {
+            .nav-links {
+                justify-content: center;
+            }
+            .nav-links button {
                 font-size: 12px;
-                padding: 1px 10px;
+                padding: 4px 10px;
             }
-            .cell {
-                font-size: 12px;
-                border-radius: 6px;
+            .exam-header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
             }
-            .grid {
-                gap: 4px;
+            .timer {
+                font-size: 22px;
+                padding: 2px 12px;
+                min-width: 70px;
+                align-self: center;
             }
-            .sel-num {
+            .result-hero .score-big {
+                font-size: 36px;
+            }
+            .result-hero .percent-big {
+                font-size: 22px;
+            }
+            .certificate {
+                padding: 20px 12px;
+            }
+            .certificate h1 {
+                font-size: 22px;
+            }
+            .certificate .recipient {
+                font-size: 18px;
+            }
+            .certificate .score-display {
+                font-size: 30px;
+            }
+            .results-table {
+                font-size: 11px;
+            }
+            .results-table th,
+            .results-table td {
+                padding: 5px 6px;
+            }
+            .q-text {
+                font-size: 14px;
+            }
+            .option {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .search-box {
+                flex-direction: column;
+            }
+            .search-box input {
+                min-width: auto;
+            }
+            .qnav-btn {
                 width: 30px;
                 height: 30px;
-                font-size: 12px;
+                font-size: 11px;
             }
-            .bet-input-wrap {
-                max-width: 100px;
+            .section-header h2 {
+                font-size: 16px;
             }
-            .bet-input-wrap input {
+        }
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .stat-card {
+                padding: 8px 10px;
+            }
+            .stat-number {
+                font-size: 16px;
+            }
+            .stat-label {
+                font-size: 10px;
+            }
+            .stat-icon {
+                width: 32px;
+                height: 32px;
                 font-size: 13px;
             }
             .btn {
-                font-size: 11px;
-                padding: 5px 12px;
+                font-size: 12px;
+                padding: 8px 14px;
             }
-            .btn-bet {
-                padding: 5px 18px;
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .feature-card {
+                padding: 12px 8px;
+            }
+            .feature-card .fi {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+            .feature-card h4 {
                 font-size: 12px;
             }
-            .history-item .h-draw {
-                min-width: 55px;
+            .feature-card p {
                 font-size: 10px;
-            }
-            .history-item .h-nums .h-num {
-                font-size: 10px;
-                padding: 0 5px;
-            }
-            .tab {
-                font-size: 10px;
-                padding: 5px 0;
-            }
-            .choose-row .title {
-                font-size: 12px;
-            }
-            .draw-id {
-                font-size: 11px;
-            }
-            .draw-status {
-                font-size: 10px;
-                padding: 0 10px;
-            }
-            .info-left {
-                font-size: 10px;
-                gap: 6px;
-            }
-            .info-right {
-                font-size: 10px;
-            }
-            .selected-numbers {
-                gap: 4px;
-                padding: 4px 0 8px;
-                min-height: 34px;
             }
         }
-        @media (max-width: 380px) {
-            .grid {
-                gap: 3px;
-            }
-            .cell {
-                font-size: 10px;
-                border-radius: 4px;
-            }
-            .sel-num {
-                width: 26px;
-                height: 26px;
-                font-size: 10px;
-            }
-            .bet-row {
-                gap: 6px;
-            }
-            .bet-actions {
-                gap: 4px;
-            }
-            .btn {
-                font-size: 10px;
-                padding: 4px 10px;
-            }
-            .btn-bet {
-                padding: 4px 14px;
-                font-size: 11px;
-            }
+
+        /* ───── MISC ───── */
+        .muted {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .badge-count {
+            background: #2563eb;
+            color: #fff;
+            border-radius: 999px;
+            padding: 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 20px;
+        }
+        .clickable {
+            cursor: pointer;
+        }
+        .no-select {
+            user-select: none;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .view-all-link {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        /* scrollable history table */
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* review answers in results */
+        .review-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e8edf2;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item .q {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .review-item .opts {
+            padding-left: 8px;
+        }
+        .review-item .opts .opt {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        .review-item .opts .opt.correct {
+            background: #ecfdf5;
+            color: #065f46;
+        }
+        .review-item .opts .opt.wrong {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+        .review-item .opts .opt .mark {
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
 
-    <div class="app">
+    <div class="app" id="app">
 
-        <!-- Header -->
-        <div class="header">
-            <div class="header-left">
-                <span class="logo">FASTKENO</span>
-                <span class="logo-sub">18ETR</span>
-                <span class="header-id">ID:883406411</span>
+        <!-- ─── NAV ─── -->
+        <nav class="nav-bar">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Exam<span>Center</span></span>
             </div>
-            <span class="header-time" id="headerTime">00:22</span>
-        </div>
-
-        <!-- Tabs -->
-        <div class="tabs">
-            <button class="tab active">RESULTS</button>
-            <button class="tab">STATISTICS</button>
-            <button class="tab">LEADERS</button>
-            <button class="tab">GAME</button>
-            <button class="tab">HISTORY</button>
-        </div>
-
-        <!-- Game Area -->
-        <div class="game-area">
-
-            <!-- Draw ID + Status -->
-            <div class="draw-row">
-                <div class="draw-id">DrawID <span id="currentDrawId">883406411</span></div>
-                <div class="draw-status" id="drawStatus">● WAIT</div>
+            <div class="nav-links" id="navLinks">
+                <button class="active" data-view="dashboard"><i class="fas fa-home"></i> Home</button>
+                <button data-view="history"><i class="fas fa-history"></i> History</button>
+                <button data-view="search"><i class="fas fa-search"></i> Search</button>
             </div>
+        </nav>
 
-            <!-- Info row -->
-            <div class="info-row">
-                <div class="info-left">
-                    <span class="label">All</span><span class="badge">1443</span>
-                    <span class="label">My Tickets</span><span class="badge">0</span>
-                    <span class="label">My Bets</span><span class="badge" id="myBets">0</span>
-                    <span class="user">6***d</span>
+        <!-- ─── VIEW: DASHBOARD ─── -->
+        <div id="viewDashboard">
+            <!-- stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card stat-blue">
+                    <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalQuestionsStat">0</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
                 </div>
-                <div class="info-right">
-                    <span>Balance</span> <strong id="balanceDisplay">1,000</strong>
+                <div class="stat-card stat-green">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalExamsStat">0</span>
+                        <span class="stat-label">Exams Taken</span>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Choose -->
-            <div class="choose-row">
-                <div class="title">Choose <small>10 numbers</small></div>
-                <div class="time" id="gameTime">23:40:05</div>
-            </div>
-
-            <!-- Selected Numbers -->
-            <div class="selected-numbers" id="selectedNumbers">
-                <div class="placeholder">— pick up to 10 numbers —</div>
-            </div>
-
-            <!-- Grid 1–80 -->
-            <div class="grid" id="numberGrid"></div>
-
-            <!-- Bet Controls -->
-            <div class="bet-row">
-                <span class="bet-label">Bet</span>
-                <div class="bet-input-wrap">
-                    <input type="number" id="betInput" value="200" min="10" step="10" />
-                    <span class="currency">¢</span>
+                <div class="stat-card stat-gold">
+                    <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="certificatesStat">0</span>
+                        <span class="stat-label">Certificates</span>
+                    </div>
                 </div>
-                <div class="bet-actions">
-                    <button class="btn btn-x2" id="btnX2">×2</button>
-                    <button class="btn btn-max" id="btnMax">MAX</button>
-                    <button class="btn btn-bet" id="btnBet">BET</button>
+                <div class="stat-card stat-purple">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="avgScoreStat">0%</span>
+                        <span class="stat-label">Avg Score</span>
+                    </div>
                 </div>
             </div>
+
+            <!-- Start Exam -->
+            <div class="card" id="startExamCard">
+                <div class="card-title"><i class="fas fa-play-circle" style="color:#2563eb;"></i> Start New Exam</div>
+                <p class="card-desc">Practice with randomly selected questions from the question bank. Timed session with instant results.</p>
+                <form id="startExamForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Your Name</label>
+                        <input type="text" name="name" id="examName" required placeholder="Enter your full name" class="form-input" value="">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Time Limit</label>
+                            <input type="number" name="minutes" id="examMinutes" value="60" min="1" max="300" class="form-input" />
+                            <span class="input-hint">minutes (1–300)</span>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-random"></i> Questions</label>
+                            <input type="number" name="total" id="examTotal" value="30" min="5" max="71" class="form-input" />
+                            <span class="input-hint" id="maxQuestionsHint">max 71</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-blue btn-block"><i class="fas fa-rocket"></i> Start Randomized Exam</button>
+                </form>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-bolt" style="color:#f59e0b;"></i> Quick Actions</div>
+                <div class="features-grid">
+                    <div class="feature-card clickable" onclick="document.getElementById('startExamCard').scrollIntoView({behavior:'smooth'})">
+                        <div class="fi" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-random"></i></div>
+                        <h4>Randomized Exam</h4>
+                        <p>Start a new session</p>
+                    </div>
+                    <div class="feature-card clickable" onclick="navigateTo('search')">
+                        <div class="fi" style="background:#ede9fe;color:#7c3aed;"><i class="fas fa-search"></i></div>
+                        <h4>Search Results</h4>
+                        <p>Find your history</p>
+                    </div>
+                    <div class="feature-card clickable" onclick="navigateTo('history')">
+                        <div class="fi" style="background:#d1fae5;color:#059669;"><i class="fas fa-chart-line"></i></div>
+                        <h4>Track Progress</h4>
+                        <p>View your stats</p>
+                    </div>
+                    <div class="feature-card clickable" onclick="document.getElementById('certSection').scrollIntoView({behavior:'smooth'})">
+                        <div class="fi" style="background:#fef3c7;color:#d97706;"><i class="fas fa-certificate"></i></div>
+                        <h4>Certificates</h4>
+                        <p>View earned</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Results -->
+            <div class="section-header">
+                <h2><i class="fas fa-history"></i> Recent Results</h2>
+                <button class="view-all-link" onclick="navigateTo('history')">View All <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="card" id="recentResultsCard">
+                <div id="recentResultsContent">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No Results Yet</h3>
+                        <p>Take your first exam to see results here!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates -->
+            <div id="certSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-certificate"></i> Certificates Earned</h2>
+                </div>
+                <div class="card" id="certificatesCard">
+                    <div id="certificatesContent">
+                        <div class="empty-state">
+                            <i class="fas fa-certificate" style="color:#cbd5e1;"></i>
+                            <h3>No Certificates Yet</h3>
+                            <p>Pass an exam with 50% or higher to earn a certificate!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-cogs"></i> Platform Features</div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="fi" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-random"></i></div>
+                        <h4>Randomized</h4>
+                        <p>Questions shuffled each exam</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="fi" style="background:#d1fae5;color:#059669;"><i class="fas fa-clock"></i></div>
+                        <h4>Timed Sessions</h4>
+                        <p>Set your own time limit</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="fi" style="background:#fef3c7;color:#d97706;"><i class="fas fa-certificate"></i></div>
+                        <h4>Certificates</h4>
+                        <p>Earn on 50%+ score</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="fi" style="background:#fce4ec;color:#dc2626;"><i class="fas fa-chart-bar"></i></div>
+                        <h4>Track Progress</h4>
+                        <p>View your performance</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- History -->
-        <div class="history" id="historyContainer">
-            <div class="history-header">
-                <span>📋 History</span>
-                <span id="historyCount">0 draws</span>
-            </div>
-            <div id="historyList">
-                <div class="history-empty">No draws yet — place your bet!</div>
+        <!-- ─── VIEW: EXAM ─── -->
+        <div id="viewExam" class="hidden">
+            <div class="card">
+                <div class="exam-header">
+                    <div>
+                        <div style="font-weight:700;font-size:16px;"><i class="fas fa-pencil-alt" style="color:#2563eb;"></i> Civil Service Exam</div>
+                        <div class="candidate">Candidate: <strong id="examCandidateName">—</strong> &middot; <span id="examTotalQ">0</span> questions</div>
+                    </div>
+                    <div class="timer" id="examTimer">--:--</div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="examProgressBar" style="width:0%;"></div>
+                </div>
+                <div class="progress-text" id="examProgressText">0 / 0 answered</div>
+
+                <div class="question-nav" id="questionNav"></div>
+
+                <div id="questionsContainer"></div>
+
+                <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+                    <button class="btn btn-outline btn-sm" id="examPrevBtn"><i class="fas fa-arrow-left"></i> Prev</button>
+                    <button class="btn btn-outline btn-sm" id="examNextBtn">Next <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn btn-red btn-sm" id="examSubmitBtn"><i class="fas fa-paper-plane"></i> Submit</button>
+                </div>
             </div>
         </div>
+
+        <!-- ─── VIEW: RESULTS ─── -->
+        <div id="viewResults" class="hidden">
+            <div class="card result-hero">
+                <h1><i class="fas fa-chart-bar"></i> Exam Results</h1>
+                <p id="resultCandidate">Candidate: <strong>—</strong></p>
+                <div class="score-big" id="resultScore">0 / 0</div>
+                <div class="percent-big" id="resultPercent">0%</div>
+                <div class="result-badge" id="resultBadge">—</div>
+                <div class="btn-group mt-16">
+                    <button class="btn btn-primary" onclick="navigateTo('dashboard')"><i class="fas fa-home"></i> Home</button>
+                    <button class="btn btn-outline" onclick="navigateTo('history')"><i class="fas fa-history"></i> History</button>
+                    <button class="btn btn-blue" id="resultPrintBtn" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+
+            <!-- Certificate -->
+            <div id="resultCertificate"></div>
+
+            <!-- Review -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list-ul"></i> Review Answers</div>
+                <div id="resultReview"></div>
+            </div>
+        </div>
+
+        <!-- ─── VIEW: HISTORY ─── -->
+        <div id="viewHistory" class="hidden">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-line"></i> Exam History</div>
+                <div id="historyContent">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No History</h3>
+                        <p>Take an exam to start tracking your progress.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress summary -->
+            <div class="card" id="progressSummaryCard">
+                <div class="card-title"><i class="fas fa-chart-simple"></i> Progress Summary</div>
+                <div id="progressSummaryContent">
+                    <p class="muted">Take exams to see your progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── VIEW: SEARCH ─── -->
+        <div id="viewSearch" class="hidden">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-search"></i> Search Results</div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Enter candidate name..." />
+                    <button class="btn btn-blue" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                    <button class="btn btn-outline" id="searchClearBtn"><i class="fas fa-times"></i> Clear</button>
+                </div>
+                <div id="searchResults">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>Search for a Candidate</h3>
+                        <p>Enter a name above to find their exam history.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All recent -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list"></i> All Recent Results</div>
+                <div id="allRecentResults">
+                    <p class="muted">Loading...</p>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast"></div>
-
     <script>
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  DATA – 71 questions from the JSON
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const QUESTION_BANK = [{
+                "q": "After implementing a solution, it is critical to:",
+                "options": { "a": "Forget about the problem", "b": "Evaluate its effectiveness and make adjustments if needed",
+                    "c": "Immediately move to the next problem", "d": "Reward yourself regardless of outcome" },
+                "answer": "b"
+            }, {
+                "q": "A common pitfall in decision-making is:",
+                "options": { "a": "Being too logical",
+                    "b": "\"Groupthink,\" where the desire for harmony overrides critical evaluation",
+                    "c": "Considering too many alternatives", "d": "Consulting with others" },
+                "answer": "b"
+            }, {
+                "q": "Evidence-based decision making\" relies on:",
+                "options": { "a": "Gut feeling and intuition", "b": "Data, facts, and rigorous analysis",
+                    "c": "The highest-paid person's opinion (HiPPO)", "d": "How things have always been done" },
+                "answer": "b"
+            }, {
+                "q": "Creativity in problem-solving is important because it:",
+                "options": { "a": "Is only needed for artistic work",
+                    "b": "Helps find novel and effective solutions to complex challenges",
+                    "c": "Always saves money", "d": "Is a natural talent that cannot be learned" },
+                "answer": "b"
+            }, {
+                "q": "An ethical decision-making framework ensures that decisions:",
+                "options": { "a": "Are made quickly", "b": "Align with laws, regulations, and core ethical values",
+                    "c": "Please the majority of people", "d": "Are always the cheapest option" },
+                "answer": "b"
+            }, {
+                "q": "When faced with an unprecedented problem, the best first step is to:",
+                "options": { "a": "Hide the problem", "b": "Gather relevant information and data about the problem",
+                    "c": "Immediately implement a solution from a similar past problem",
+                    "d": "Wait to see if it resolves itself" },
+                "answer": "b"
+            }, {
+                "q": "A major advantage of group decision-making is:",
+                "options": { "a": "It is always faster than individual decision-making",
+                    "b": "It reduces personal accountability", "c": "It can generate more ideas and promote buy-in",
+                    "d": "It avoids conflict entirely" },
+                "answer": "c"
+            }, {
+                "q": "In decision-making, considering the \"stakeholders\" means:",
+                "options": { "a": "Considering only your supervisor's opinion",
+                    "b": "Considering only what is easiest for you",
+                    "c": "Identifying and considering all parties affected by the decision",
+                    "d": "Considering only the financial cost" },
+                "answer": "c"
+            }, {
+                "q": "Root Cause Analysis\" aims to:",
+                "options": { "a": "Treat the symptoms of a problem",
+                    "b": "Identify the underlying fundamental reason for a problem", "c": "Assign blame for a problem",
+                    "d": "Document the problem superficially" },
+                "answer": "b"
+            }, {
+                "q": "The systematic process of problem-solving does NOT typically include:",
+                "options": { "a": "Defining the problem clearly", "b": "Jumping immediately to the first solution",
+                    "c": "Generating and evaluating alternative solutions",
+                    "d": "Implementing and monitoring the chosen solution" },
+                "answer": "b"
+            }, {
+                "q": "Risk management in planning involves:",
+                "options": { "a": "Avoiding any risky activities",
+                    "b": "Identifying potential problems and planning how to prevent or mitigate them",
+                    "c": "Taking as many risks as possible", "d": "Ignoring small risks" },
+                "answer": "b"
+            }, {
+                "q": "Which is a key element of a good work plan?",
+                "options": { "a": "It is fixed and cannot be changed", "b": "It is known only to the manager",
+                    "c": "It includes clear activities, responsible persons, timelines, and indicators",
+                    "d": "It is highly theoretical" },
+                "answer": "c"
+            }, {
+                "q": "Resource mobilization in the public sector refers to:",
+                "options": { "a": "Only securing financial funds",
+                    "b": "Securing and efficiently using human, financial, and material resources",
+                    "c": "Moving resources from one department to another", "d": "Reducing resource usage" },
+                "answer": "b"
+            }, {
+                "q": "Monitoring and Evaluation\" (M&E) is crucial to:",
+                "options": { "a": "Find faults in employees",
+                    "b": "Track progress, learn, and improve ongoing and future work",
+                    "c": "Justify the budget at year-end", "d": "Create extra paperwork" },
+                "answer": "b"
+            }, {
+                "q": "When a project is behind schedule, the best immediate action is to:",
+                "options": { "a": "Blame team members", "b": "Ask for an extension without analysis",
+                    "c": "Assess the cause, re-prioritize, and reallocate resources if possible",
+                    "d": "Report that the project is on track" },
+                "answer": "c"
+            }, {
+                "q": "Delegation is important because it:",
+                "options": { "a": "Reduces the manager's workload only",
+                    "b": "Empowers team members and develops their skills",
+                    "c": "Avoids responsibility for outcomes", "d": "Is required by civil service rules" },
+                "answer": "b"
+            }, {
+                "q": "A Gantt chart is primarily used for:",
+                "options": { "a": "Financial budgeting",
+                    "b": "Visualizing project timelines and task dependencies",
+                    "c": "Organizational hierarchy", "d": "Employee performance evaluation" },
+                "answer": "b"
+            }, {
+                "q": "Prioritizing tasks effectively means:",
+                "options": { "a": "Doing the easiest tasks first", "b": "Doing the tasks you like first",
+                    "c": "Focusing on tasks that are most important and urgent", "d": "Letting your supervisor decide daily" },
+                "answer": "c"
+            }, {
+                "q": "A \"SMART\" goal is one that is:",
+                "options": { "a": "Simple, Manageable, Achievable, Reasonable, Timely",
+                    "b": "Specific, Measurable, Achievable, Relevant, Time-bound",
+                    "c": "Strategic, Meaningful, Actionable, Responsible, Tracked",
+                    "d": "Standard, Moderate, Actual, Realistic, Thoughtful" },
+                "answer": "b"
+            }, {
+                "q": "The first step in effective planning is:",
+                "options": { "a": "Allocating resources", "b": "Defining clear objectives and goals",
+                    "c": "Scheduling activities", "d": "Assigning tasks to team members" },
+                "answer": "b"
+            }, {
+                "q": "If you receive an official letter in a language you do not understand, you should:",
+                "options": { "a": "Guess the meaning and act on it", "b": "Discard it",
+                    "c": "Seek official translation through appropriate channels",
+                    "d": "Ask a friend who knows the language" },
+                "answer": "c"
+            }, {
+                "q": "One of the following is not goals of communication?",
+                "options": { "a": "Share information", "b": "Persuading", "c": "Building Relationships", "d": "None" },
+                "answer": "d"
+            }, {
+                "q": "When preparing a report for senior management, the executive summary should:",
+                "options": { "a": "Introduce all the junior staff who worked on it",
+                    "b": "Provide a brief overview of the key findings, conclusions, and recommendations",
+                    "c": "Contain all the raw data", "d": "Be written last, after the main report is complete" },
+                "answer": "b"
+            }, {
+                "q": "Provide a brief overview of the key findings, conclusions, and recommendations Question 47A \"barrier to effective communication\" is:",
+                "options": { "a": "Using simple language", "b": "Providing feedback",
+                    "c": "Using technical jargon with a non-technical audience", "d": "Making eye contact" },
+                "answer": "c"
+            }, {
+                "q": "Which is the most effective way to give constructive feedback to a subordinate?",
+                "options": { "a": "In front of their peers to serve as a lesson for all",
+                    "b": "Privately, focusing on specific behavior and suggesting improvement",
+                    "c": "Through a harshly worded written warning",
+                    "d": "By comparing them unfavorably to another employee" },
+                "answer": "b"
+            }, {
+                "q": "The primary purpose of a \"CC\" field in an email is to:",
+                "options": { "a": "Send the main message to the person in CC",
+                    "b": "Send a copy to someone for their information, who is not the primary recipient",
+                    "c": "Blind copy someone secretly", "d": "Carbon copy the document to a printer" },
+                "answer": "b"
+            }, {
+                "q": "In a meeting with a dissatisfied citizen who is speaking loudly, the best approach is to:",
+                "options": { "a": "Speak louder to assert authority",
+                    "b": "Remain calm, listen patiently, and speak in a steady, respectful tone",
+                    "c": "Ask security to remove them", "d": "Ignore the tone and focus only on the factual content" },
+                "answer": "b"
+            }, {
+                "q": "Non-verbal communication includes:",
+                "options": { "a": "Email and reports", "b": "Body language, eye contact, and tone of voice",
+                    "c": "Only written words", "d": "Speaking loudly" },
+                "answer": "b"
+            }, {
+                "q": "When writing an official memorandum, the most important principle is:",
+                "options": { "a": "Using complex vocabulary to sound professional",
+                    "b": "Being clear, concise, and to the point", "c": "Making it as long as possible to cover all details",
+                    "d": "Using colorful fonts and formatting" },
+                "answer": "b"
+            }, {
+                "q": "Active listening involves:",
+                "options": { "a": "Waiting for your turn to speak",
+                    "b": "Paying full attention, understanding, and responding thoughtfully",
+                    "c": "Agreeing with everything the speaker says", "d": "Taking detailed notes of every word" },
+                "answer": "b"
+            }, {
+                "q": "At the end of a workday, positive \"Stewardship\" behavior is demonstrated by:",
+                "options": { "a": "Rushing out exactly on time, leaving your workstation messy",
+                    "b": "Taking 10 minutes to organize your desk, secure documents, and shut down equipment properly",
+                    "c": "Staying late unnecessarily to appear dedicated",
+                    "d": "Taking office supplies home for personal use" },
+                "answer": "b"
+            }, {
+                "q": "A citizen insists on seeing the department head for a routine matter that you are fully authorized to handle. You should:",
+                "options": { "a": "Send them away for not following protocol",
+                    "b": "Acknowledge their wish, calmly explain your role and authority to resolve the issue, and assure them of your commitment to help",
+                    "c": "Immediately escort them to the department head's office without notice",
+                    "d": "Pretend the department head is out of the country" },
+                "answer": "b"
+            }, {
+                "q": "You are tasked with training a new intern. Demonstrating positive coaching behavior involves:",
+                "options": { "a": "Giving them all the boring, repetitive tasks",
+                    "b": "Explaining the 'why' behind tasks, providing clear examples, and encouraging questions",
+                    "c": "Leaving them alone to \"figure it out.\"",
+                    "d": "Doing all their work for them to ensure it's done correctly" },
+                "answer": "b"
+            }, {
+                "q": "When the office photocopier jams repeatedly, negative behavior is to:",
+                "options": { "a": "Leave it jammed for the next person to fix",
+                    "b": "Attempt to clear the jam following the posted instructions",
+                    "c": "Report the persistent fault to the responsible person or office",
+                    "d": "Learn the common cause and advise colleagues on how to avoid it" },
+                "answer": "a"
+            }, {
+                "q": "Which behavior best demonstrates \"Respect for Diversity\" in the workplace?",
+                "options": { "a": "Tolerating colleagues from different ethnicities",
+                    "b": "Actively seeking to understand a colleague's cultural perspective to improve collaboration on a project",
+                    "c": "Socializing only with people from your own background",
+                    "d": "Making jokes about different regional accents" },
+                "answer": "b"
+            }, {
+                "q": "Receiving conflicting instructions from two different supervisors tests your behavioral competency. You should:",
+                "options": { "a": "Follow the instruction from the higher-ranking supervisor",
+                    "b": "Politely inform the second supervisor of the prior instruction and seek clarification on prioritization",
+                    "c": "Try to do half of each task", "d": "Do nothing and claim you were confused" },
+                "answer": "b"
+            }, {
+                "q": "A visitor to the office asks for directions to another department. You are very busy. The minimal positive behavioral response is to:",
+                "options": { "a": "Say \"I don't know\" and look away",
+                    "b": "Give them incorrect directions to get rid of them quickly",
+                    "c": "Stop your work, stand up, and point them clearly in the right direction or escort them to the corridor",
+                    "d": "Shout the directions across the room while typing" },
+                "answer": "c"
+            }, {
+                "q": "In a team project falling behind schedule, your positive behavioral contribution is to:",
+                "options": { "a": "Point out who is responsible for the delay",
+                    "b": "Offer to take on an extra, manageable task to help get back on track",
+                    "c": "Focus only on your part and leave when the clock strikes 5:00",
+                    "d": "Suggest lowering the quality standards to meet the deadline" },
+                "answer": "b"
+            }, {
+                "q": "After a stressful interaction with a difficult citizen, you feel angry. A positive behavioral strategy is to:",
+                "options": { "a": "Take a short, sanctioned break if possible, breathe, and refocus before engaging the next citizen",
+                    "b": "Vent your anger on the next citizen who makes a small error",
+                    "c": "Complain loudly to your desk mate about \"ignorant citizens.\"",
+                    "d": "Go home early claiming a headache" },
+                "answer": "a"
+            }, {
+                "q": "Demonstrating \"Initiative\" behaviorally could be seen when you:",
+                "options": { "a": "Wait for explicit instructions for every single task",
+                    "b": "Identify a recurring question from citizens and propose creating a simple FAQ handout",
+                    "c": "Complete only the tasks listed in your job description",
+                    "d": "Always ask colleagues before taking any small action" },
+                "answer": "b"
+            }, {
+                "q": "A citizen praises your helpfulness and asks for your personal phone number to consult you in the future. You should:",
+                "options": { "a": "Give it to them to be more helpful",
+                    "b": "Politely decline and direct them to the official office contact number or helpline for consistent service",
+                    "c": "Give them your colleague's number instead", "d": "Ask them why they need it" },
+                "answer": "b"
+            }, {
+                "q": "When you strongly disagree with a new office policy, the most constructive behavior is to:",
+                "options": { "a": "Campaign against it among junior staff to undermine it",
+                    "b": "Follow it reluctantly while expressing dissent at every opportunity",
+                    "c": "Request a formal channel (like a staff meeting) to respectfully voice your concerns with reasoned arguments",
+                    "d": "Simply refuse to implement it" },
+                "answer": "c"
+            }, {
+                "q": "A positive behavioral trait in handling confidential citizen information is:",
+                "options": { "a": "Discussing interesting case details with friends without using names",
+                    "b": "Leaving files open on your desk when you go for lunch",
+                    "c": "Securing physical and digital files immediately after use and only sharing information on a need-to-know basis",
+                    "d": "Using citizen data to help a family member's business" },
+                "answer": "c"
+            }, {
+                "q": "Finding a significant error in a report you submitted last week, after it has been circulated, requires you to:",
+                "options": { "a": "Hope no one notices it",
+                    "b": "Immediately inform your supervisor, present the corrected version, and apologize for the oversight",
+                    "c": "Quietly correct your personal copy only", "d": "Blame the data source department" },
+                "answer": "b"
+            }, {
+                "q": "You are representing your office at a public forum. A community member asks a hostile question about government corruption. The most professional behavioral response is to:",
+                "options": { "a": "Respond with equal hostility", "b": "Dismiss the question as irrelevant",
+                    "c": "Stay composed, acknowledge the concern, and focus on explaining the existing accountability mechanisms and channels for reporting",
+                    "d": "Defer the question to a higher official who is not present" },
+                "answer": "c"
+            }, {
+                "q": "Stay composed, acknowledge the concern, and focus on explaining the existing accountability mechanisms and channels for reporting. During an annual performance review, your supervisor points out an area for improvement. Demonstrating a growth mindset in your behavior means:",
+                "options": { "a": "Getting defensive and arguing against the feedback",
+                    "b": "Listening attentively, asking for examples, and jointly developing a plan to address it",
+                    "c": "Blaming external factors for the shortcoming", "d": "Ignoring the feedback after the meeting" },
+                "answer": "b"
+            }, {
+                "q": "Which of the following is a measurable behavioral indicator of \"Teamwork\"?",
+                "options": { "a": "Thinking that teamwork is important",
+                    "b": "Voluntarily assisting an overwhelmed colleague to meet a common deadline",
+                    "c": "Working well alone", "d": "Being liked by everyone" },
+                "answer": "b"
+            }, {
+                "q": "A positive response to a sudden, high-priority directive from leadership that requires working late is to:",
+                "options": { "a": "Grumble loudly about poor planning to demotivate the team",
+                    "b": "Acknowledge the task, reorganize your priorities, and focus on contributing effectively",
+                    "c": "Pretend to be sick and go home", "d": "Do the work slowly to protest the overtime" },
+                "answer": "b"
+            }, {
+                "q": "When faced with an ambiguous rule while serving a citizen, negative behavior would be to:",
+                "options": { "a": "Tell the citizen \"It's not my problem\" and send them away",
+                    "b": "Say, \"Let me check the official guideline or consult with my supervisor to ensure I give you the correct information.\"",
+                    "c": "Make a reasonable interpretation based on similar cases and note your decision",
+                    "d": "Promise to get back to them by a specific time after you verify" },
+                "answer": "a"
+            }, {
+                "q": "In a busy service queue, an elderly citizen is struggling to understand the forms. Positive behavior demonstrating empathy and service is to:",
+                "options": { "a": "Tell them to find someone to help them at home and return",
+                    "b": "Ask them to step aside so you can serve the faster customers first",
+                    "c": "briefly step out from your station to guide them to a waiting area and ask a colleague or assign a junior to assist them",
+                    "d": "Process their forms incorrectly just to move the queue along" },
+                "answer": "c"
+            }, {
+                "q": "You observe a colleague consistently leaving work one hour early without permission. A behavior aligned with institutional integrity is to:",
+                "options": { "a": "Join them, since they are getting away with it",
+                    "b": "Report them anonymously to the director general to get them in trouble",
+                    "c": "Have a private conversation with the colleague, express your concern about fairness and rules, and encourage them to stop",
+                    "d": "Ignore it; it's none of your business" },
+                "answer": "c"
+            }, {
+                "q": "When you make an honest mistake that delays a citizen's application, the best behavior is to:",
+                "options": { "a": "Hide the mistake and blame the delay on the system",
+                    "b": "Acknowledge the error to the citizen immediately, apologize sincerely, and take swift action to correct it",
+                    "c": "Wait to see if anyone notices", "d": "Claim the citizen gave you wrong information" },
+                "answer": "b"
+            }, {
+                "q": "A citizen thanks you profusely for your help and tries to give you a small gift of gratitude. The correct behavioral response is to:",
+                "options": { "a": "Accept it quietly to avoid offending them",
+                    "b": "Politely but firmly decline, explaining that providing good service is your duty and policy does not allow gifts",
+                    "c": "Accept it and share it with the office", "d": "Suggest they give you a cash gift instead" },
+                "answer": "b"
+            }, {
+                "q": "Your office is implementing a new digital filing system that you find confusing. Positive behavior includes:",
+                "options": { "a": "Refusing to use it and sticking to the old manual method",
+                    "b": "Grudgingly using it while constantly criticizing it to peers",
+                    "c": "Attending training sessions, practicing actively, and asking specific questions for clarification",
+                    "d": "Blaming higher management for poor planning" },
+                "answer": "c"
+            }, {
+                "q": "Demonstrating thinking in practice\" when dealing with a complex case most likely involves:",
+                "options": { "a": "Acting on the first solution that comes to mind",
+                    "b": "Referring the case upward without any personal analysis",
+                    "c": "Systematically reviewing guidelines, gathering relevant facts, and explaining your reasoned decision to the client",
+                    "d": "Following what was done in the last similar case without question" },
+                "answer": "c"
+            }, {
+                "q": "A citizen provides incorrect documentation for the third time. A negative behavioral response would be to:",
+                "options": { "a": "Sigh loudly and roll your eyes in frustration",
+                    "b": "Patiently explain the requirement again, highlighting the specific error, and provide a written checklist",
+                    "c": "Offer to help them fill out the correct form", "d": "Ask a colleague to assist to ensure clarity" },
+                "answer": "a"
+            }, {
+                "q": "You are faced with an urgent task from your manager and an equally urgent request from a citizen. You cannot do both simultaneously. The best behavioral approach is to:",
+                "options": { "a": "Panic and do a poor job on both",
+                    "b": "Quickly assess priorities, politely inform the citizen of a slight delay, and briefly confirm with your manager",
+                    "c": "Focus only on the manager's task as they sign your evaluation",
+                    "d": "Tell the citizen to come back tomorrow" },
+                "answer": "b"
+            }, {
+                "q": "During a team meeting, a colleague strongly criticizes an idea you proposed. A behavior that demonstrates professional maturity is to:",
+                "options": { "a": "Personally insult the colleague in return", "b": "Shut down and refuse to contribute further",
+                    "c": "Acknowledge their perspective and ask for specific feedback to improve the idea",
+                    "d": "Immediately appeal to the team leader to sanction the colleague" },
+                "answer": "c"
+            }, {
+                "q": "You notice a repetitive, inefficient step in a standard office process that wastes time. A positive behavioral response is to:",
+                "options": { "a": "Complain about it to co-workers during lunch",
+                    "b": "Ignore it, as it's not your job to change processes",
+                    "c": "Analyze the issue and present a constructive suggestion for improvement to your supervisor",
+                    "d": "Secretly skip the step in your own work" },
+                "answer": "c"
+            }, {
+                "q": "A citizen arrives at your office visibly upset and shouting about a delayed service. According to behavioral competency, your best FIRST response is to:",
+                "options": { "a": "Shout back to establish control of the situation",
+                    "b": "Remain calm, make eye contact, and say, \"I can see you're upset. Please, have a seat and tell me what happened.\"",
+                    "c": "Ignore them until they calm down on their own", "d": "Immediately call security to remove them" },
+                "answer": "b"
+            }, {
+                "q": "Using a government vehicle for personal errands is an example of:",
+                "options": { "a": "Efficient resource use", "b": "Misuse of public property",
+                    "c": "A common benefit of the job", "d": "Saving personal transportation costs for the public good" },
+                "answer": "b"
+            }, {
+                "q": "Accountability means:",
+                "options": { "a": "Being able to count well", "b": "Taking responsibility for one's actions and decisions",
+                    "c": "Blaming others for failures", "d": "Working independently at all times" },
+                "answer": "b"
+            }, {
+                "q": "Transparency in public service primarily means:",
+                "options": { "a": "Keeping all processes secret until finalized",
+                    "b": "Making decisions and actions open to public scrutiny",
+                    "c": "Sharing information only with direct stakeholders", "d": "Using clear glass in office doors" },
+                "answer": "b"
+            }, {
+                "q": "If you are ordered by a superior to do something you believe is unethical, you should:",
+                "options": { "a": "Refuse outright and insult the superior", "b": "Follow the order to show respect for hierarchy",
+                    "c": "Clarify your concern with the superior and, if unresolved, follow formal channels (e.g., ethics office)",
+                    "d": "Discuss it with your coworkers first to gather support" },
+                "answer": "c"
+            }, {
+                "q": "Nepotism refers to:",
+                "options": { "a": "Efficient management of resources",
+                    "b": "Favoritism shown to relatives or friends in appointments",
+                    "c": "A strict adherence to hierarchy", "d": "The process of networking" },
+                "answer": "b"
+            }, {
+                "q": "The primary purpose of a code of conduct in the civil service is to:",
+                "options": { "a": "Restrict the freedom of employees",
+                    "b": "Set standards for ethical and professional behavior",
+                    "c": "Create a basis for punishing employees", "d": "Replace existing laws" },
+                "answer": "b"
+            }, {
+                "q": "Confidential government information should be disclosed:",
+                "options": { "a": "To family members if they are interested",
+                    "b": "Only to authorized persons for official purposes",
+                    "c": "To the media if it is in the public interest", "d": "When it makes your work easier" },
+                "answer": "b"
+            }, {
+                "q": "Accepting a gift from a service-seeking client is generally:",
+                "options": { "a": "Permissible if it is of small value and after service is rendered",
+                    "b": "Encouraged as it builds good relationships",
+                    "c": "Prohibited, as it can create an obligation or perceived bias",
+                    "d": "Acceptable if it is a cultural norm" },
+                "answer": "c"
+            }, {
+                "q": "Which of the following best describes \"Conflict of Interest\"?",
+                "options": { "a": "Disagreeing with a supervisor's decision",
+                    "b": "A situation where personal interests could improperly influence official duties",
+                    "c": "Having a debate with a co-worker during a meeting", "d": "Working on two different projects simultaneously" },
+                "answer": "b"
+            }, {
+                "q": "A public servant discovers that a close colleague has been misusing a small amount of office stationary for personal use. What is the most appropriate first action?",
+                "options": { "a": "Report the colleague directly to the anti-corruption commission",
+                    "b": "Confront the colleague privately and advise them to stop",
+                    "c": "Ignore it, as it is a minor issue and the colleague is a friend",
+                    "d": "Inform the immediate supervisor in writing about the observation" },
+                "answer": "b"
+            }, {
+                "q": "A visitor to the office asks for directions to another department. You are very busy. The minimal positive behavioral response is to:",
+                "options": { "a": "Say \"I don't know\" and look away",
+                    "b": "Give them incorrect directions to get rid of them quickly.",
+                    "c": "Stop your work, stand up, and point them clearly in the right direction or escort them to the corridor",
+                    "d": "Shout the directions across the room while typing" },
+                "answer": "c"
+            }
+        ];
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         //  STATE
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        const state = {
-            selected: [], // up to 10 numbers
-            bet: 200,
-            balance: 1000,
-            drawHistory: [], // [{drawId, numbers, won, bet, payout}]
-            isDrawing: false,
-            drawId: 883406411,
-            gameTime: new Date(),
-        };
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const STORAGE_KEY = 'examSystemResults';
+        let results = [];
 
-        const MAX_SELECT = 10;
-        const TOTAL_NUMBERS = 80;
+        // Exam state
+        let examState = null; // { name, questions, answers, total, minutes, startTime, timerInterval }
 
-        // DOM refs
-        const gridEl = document.getElementById('numberGrid');
-        const selectedEl = document.getElementById('selectedNumbers');
-        const betInput = document.getElementById('betInput');
-        const btnBet = document.getElementById('btnBet');
-        const btnX2 = document.getElementById('btnX2');
-        const btnMax = document.getElementById('btnMax');
-        const balanceDisplay = document.getElementById('balanceDisplay');
-        const myBetsEl = document.getElementById('myBets');
-        const drawStatus = document.getElementById('drawStatus');
-        const currentDrawId = document.getElementById('currentDrawId');
-        const gameTimeEl = document.getElementById('gameTime');
-        const headerTimeEl = document.getElementById('headerTime');
-        const historyList = document.getElementById('historyList');
-        const historyCount = document.getElementById('historyCount');
-
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         //  HELPERS
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function formatTime(d) {
-            return d.toTimeString().slice(0, 8);
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
         }
 
         function formatDate(d) {
-            const hh = String(d.getHours()).padStart(2, '0');
-            const mm = String(d.getMinutes()).padStart(2, '0');
-            const ss = String(d.getSeconds()).padStart(2, '0');
-            return `${hh}:${mm}:${ss}`;
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            const h = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${y}-${m}-${day} ${h}:${min}`;
         }
 
-        function randomDrawId() {
-            return String(883400000 + Math.floor(Math.random() * 1000000));
+        function formatDateShort(d) {
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            const h = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${m}/${day} ${h}:${min}`;
         }
 
-        function generateDrawNumbers(count = 10) {
-            const pool = Array.from({ length: TOTAL_NUMBERS }, (_, i) => i + 1);
-            const result = [];
-            for (let i = 0; i < count; i++) {
-                const idx = Math.floor(Math.random() * pool.length);
-                result.push(pool.splice(idx, 1)[0]);
+        function getPayout(matches) {
+            // Not used for scoring, but kept for reference
+            return matches;
+        }
+
+        function getStatus(percent) {
+            return percent >= 50 ? 'PASS' : 'FAIL';
+        }
+
+        function getCertificateId(name, date) {
+            const s = name + date;
+            let hash = 0;
+            for (let i = 0; i < s.length; i++) {
+                hash = ((hash << 5) - hash) + s.charCodeAt(i);
+                hash = hash & hash;
             }
-            return result.sort((a, b) => a - b);
+            return date.slice(0, 8).replace(/-/g, '') + '-' + Math.abs(hash).toString(16).slice(0, 8).toUpperCase();
         }
 
-        function getPayout(matches, bet) {
-            // simplified keno paytable
-            const table = {
-                0: 0,
-                1: 0,
-                2: 0,
-                3: 1,
-                4: 2,
-                5: 5,
-                6: 15,
-                7: 50,
-                8: 150,
-                9: 500,
-                10: 1000,
-            };
-            const mult = table[matches] || 0;
-            return bet * mult;
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  STORAGE
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function loadResults() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                results = data ? JSON.parse(data) : [];
+            } catch (e) { results = []; }
         }
 
-        function formatCurrency(v) {
-            return v.toLocaleString();
+        function saveResults() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
         }
 
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  RENDER GRID
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function renderGrid(hitNumbers = [], missNumbers = []) {
-            gridEl.innerHTML = '';
-            const isResult = hitNumbers.length > 0 || missNumbers.length > 0;
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  NAVIGATION
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function navigateTo(view) {
+            // Hide all views
+            document.querySelectorAll('[id^="view"]').forEach(el => el.classList.add('hidden'));
 
-            for (let i = 1; i <= TOTAL_NUMBERS; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'cell';
-                cell.textContent = i;
-                cell.dataset.num = i;
+            // Show target
+            const target = document.getElementById('view' + view.charAt(0).toUpperCase() + view.slice(1));
+            if (target) target.classList.remove('hidden');
 
-                const isSelected = state.selected.includes(i);
-                const isHit = hitNumbers.includes(i);
-                const isMiss = missNumbers.includes(i);
+            // Update nav
+            document.querySelectorAll('.nav-links button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === view);
+            });
 
-                if (isResult) {
-                    if (isHit) {
-                        cell.classList.add('hit');
-                        // show match count badge
-                        const badge = document.createElement('span');
-                        badge.className = 'draw-mark';
-                        const idx = hitNumbers.indexOf(i);
-                        badge.textContent = idx + 1;
-                        cell.appendChild(badge);
-                    } else if (isMiss) {
-                        cell.classList.add('miss');
-                    }
-                    cell.classList.add('disabled');
-                } else {
-                    if (isSelected) {
-                        cell.classList.add('selected');
-                    }
-                    cell.addEventListener('click', () => handleCellClick(i));
-                }
+            // Refresh content
+            if (view === 'dashboard') refreshDashboard();
+            if (view === 'history') refreshHistory();
+            if (view === 'search') refreshSearch();
 
-                gridEl.appendChild(cell);
-            }
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  SELECTION
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function handleCellClick(num) {
-            if (state.isDrawing) return;
-            const idx = state.selected.indexOf(num);
-            if (idx !== -1) {
-                state.selected.splice(idx, 1);
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  DASHBOARD
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function refreshDashboard() {
+            const totalQ = QUESTION_BANK.length;
+            const totalExams = results.length;
+            const passed = results.filter(r => r.status === 'PASS').length;
+            const avg = results.length > 0 ? results.reduce((s, r) => s + r.percent, 0) / results.length : 0;
+
+            document.getElementById('totalQuestionsStat').textContent = totalQ;
+            document.getElementById('totalExamsStat').textContent = totalExams;
+            document.getElementById('certificatesStat').textContent = passed;
+            document.getElementById('avgScoreStat').textContent = results.length > 0 ? Math.round(avg) + '%' : '0%';
+
+            // Max questions hint
+            document.getElementById('maxQuestionsHint').textContent = `max ${totalQ}`;
+            const totalInput = document.getElementById('examTotal');
+            totalInput.max = totalQ;
+            if (parseInt(totalInput.value) > totalQ) totalInput.value = totalQ;
+
+            // Recent results
+            const recent = results.slice(0, 10);
+            const container = document.getElementById('recentResultsContent');
+            if (recent.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-inbox"></i><h3>No Results Yet</h3><p>Take your first exam to see results here!</p></div>`;
             } else {
-                if (state.selected.length >= MAX_SELECT) {
-                    showToast(`Max ${MAX_SELECT} numbers selected`);
+                container.innerHTML = renderResultsTable(recent, true);
+            }
+
+            // Certificates
+            const certs = results.filter(r => r.status === 'PASS').slice(0, 10);
+            const certContainer = document.getElementById('certificatesContent');
+            if (certs.length === 0) {
+                certContainer.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-certificate" style="color:#cbd5e1;"></i><h3>No Certificates Yet</h3><p>Pass an exam with 50% or higher to earn a certificate!</p></div>`;
+            } else {
+                let html = `<div class="table-scroll"><table class="results-table">
+                    <thead><tr><th>Date</th><th>Name</th><th>Score</th><th>Percent</th><th>Certificate</th></tr></thead><tbody>`;
+                certs.forEach(r => {
+                    html += `<tr>
+                        <td>${formatDateShort(new Date(r.date))}</td>
+                        <td><strong>${escHtml(r.name)}</strong></td>
+                        <td>${r.score}/${r.total}</td>
+                        <td>${r.percent}%</td>
+                        <td><span style="color:#d97706;font-weight:700;"><i class="fas fa-certificate"></i> Earned</span></td>
+                    </tr>`;
+                });
+                html += `</tbody></table></div>
+                    <div style="margin-top:12px;text-align:center;"><p class="muted">🎉 ${certs.length} certificate(s) earned.</p></div>`;
+                certContainer.innerHTML = html;
+            }
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  RENDER RESULTS TABLE (shared)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderResultsTable(data, showViewAll = false) {
+            if (data.length === 0) return `<p class="muted">No results found.</p>`;
+            let html = `<div class="table-scroll"><table class="results-table">
+                <thead><tr><th>Date</th><th>Name</th><th>Score</th><th>Percent</th><th>Status</th></tr></thead><tbody>`;
+            data.forEach(r => {
+                const status = r.status || getStatus(r.percent);
+                const cls = status.toLowerCase();
+                html += `<tr>
+                    <td>${formatDateShort(new Date(r.date))}</td>
+                    <td><strong>${escHtml(r.name)}</strong></td>
+                    <td>${r.score}/${r.total}</td>
+                    <td>
+                        <div class="score-bar-wrap">
+                            <div class="score-bar-track">
+                                <div class="score-bar-fill" style="width:${r.percent}%;background:${r.percent>=50?'#059669':'#dc2626'};"></div>
+                            </div>
+                            <span class="score-bar-text">${r.percent}%</span>
+                        </div>
+                    </td>
+                    <td><span class="status-badge ${cls}">${status === 'PASS' ? '✅' : '❌'} ${status}</span></td>
+                </tr>`;
+            });
+            html += `</tbody></table></div>`;
+            if (showViewAll && results.length > 10) {
+                html += `<div style="margin-top:8px;text-align:right;">
+                    <button class="view-all-link" onclick="navigateTo('history')">View All <i class="fas fa-arrow-right"></i></button>
+                </div>`;
+            }
+            return html;
+        }
+
+        function escHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  START EXAM
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.getElementById('startExamForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('examName').value.trim();
+            if (!name) { alert('Please enter your name.'); return; }
+
+            const minutes = parseInt(document.getElementById('examMinutes').value) || 60;
+            const totalQ = parseInt(document.getElementById('examTotal').value) || 30;
+            const maxQ = QUESTION_BANK.length;
+            const count = Math.min(Math.max(totalQ, 1), maxQ);
+
+            // Randomly pick questions
+            const indices = Array.from({ length: maxQ }, (_, i) => i);
+            shuffleArray(indices);
+            const selectedIndices = indices.slice(0, count);
+            const questions = selectedIndices.map(i => QUESTION_BANK[i]);
+
+            // Initialize answers
+            const answers = {};
+
+            examState = {
+                name: name,
+                questions: questions,
+                answers: answers,
+                total: count,
+                minutes: minutes,
+                startTime: Date.now(),
+                timerInterval: null,
+                currentIndex: 0,
+                submitted: false,
+            };
+
+            // Show exam view
+            navigateTo('exam');
+            renderExam();
+            startTimer();
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  EXAM RENDER
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderExam() {
+            if (!examState) return;
+            const { name, questions, answers, total, currentIndex } = examState;
+
+            document.getElementById('examCandidateName').textContent = name;
+            document.getElementById('examTotalQ').textContent = total;
+
+            // Nav buttons
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'qnav-btn';
+                if (i === currentIndex) btn.classList.add('active');
+                if (answers[i] !== undefined) btn.classList.add('answered');
+                btn.textContent = i + 1;
+                btn.dataset.index = i;
+                btn.addEventListener('click', () => goToQuestion(i));
+                nav.appendChild(btn);
+            }
+
+            // Render questions
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                block.dataset.index = idx;
+                if (idx !== currentIndex) block.style.display = 'none';
+
+                const saved = answers[idx];
+
+                // Header
+                const header = document.createElement('div');
+                header.className = 'q-header';
+                header.innerHTML = `
+                    <span class="q-num"><i class="fas fa-question-circle"></i> Question ${idx+1} of ${total}</span>
+                    <span class="q-status ${saved !== undefined ? 'answered' : ''}">
+                        ${saved !== undefined ? '<i class="fas fa-check-circle" style="color:#059669;"></i> Answered' : '<i class="fas fa-circle" style="color:#94a3b8;"></i> Not answered'}
+                    </span>
+                `;
+                block.appendChild(header);
+
+                // Question text
+                const qText = document.createElement('div');
+                qText.className = 'q-text';
+                qText.textContent = q.q;
+                block.appendChild(qText);
+
+                // Options
+                const letters = ['a', 'b', 'c', 'd'];
+                letters.forEach(letter => {
+                    const label = document.createElement('label');
+                    label.className = 'option';
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q_${idx}`;
+                    input.value = letter;
+                    if (saved === letter) input.checked = true;
+                    input.addEventListener('change', () => {
+                        examState.answers[idx] = letter;
+                        updateExamUI();
+                        // Auto-save to localStorage
+                        saveExamProgress();
+                    });
+
+                    const letterSpan = document.createElement('span');
+                    letterSpan.className = 'letter';
+                    letterSpan.textContent = letter + ')';
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'text';
+                    textSpan.textContent = q.options[letter];
+
+                    label.appendChild(input);
+                    label.appendChild(letterSpan);
+                    label.appendChild(textSpan);
+                    block.appendChild(label);
+                });
+
+                // Nav buttons
+                const navBtns = document.createElement('div');
+                navBtns.className = 'q-nav-buttons';
+                if (idx > 0) {
+                    const prev = document.createElement('button');
+                    prev.className = 'btn btn-outline btn-sm';
+                    prev.innerHTML = '<i class="fas fa-arrow-left"></i> Previous';
+                    prev.addEventListener('click', () => goToQuestion(idx - 1));
+                    navBtns.appendChild(prev);
+                }
+                if (idx < total - 1) {
+                    const next = document.createElement('button');
+                    next.className = 'btn btn-outline btn-sm';
+                    next.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+                    next.addEventListener('click', () => goToQuestion(idx + 1));
+                    navBtns.appendChild(next);
+                } else {
+                    const submit = document.createElement('button');
+                    submit.className = 'btn btn-red btn-sm';
+                    submit.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Exam';
+                    submit.addEventListener('click', submitExam);
+                    navBtns.appendChild(submit);
+                }
+                block.appendChild(navBtns);
+
+                container.appendChild(block);
+            });
+
+            updateExamUI();
+        }
+
+        function goToQuestion(index) {
+            if (!examState) return;
+            examState.currentIndex = index;
+
+            // Show/hide blocks
+            document.querySelectorAll('.question-block').forEach(el => {
+                const idx = parseInt(el.dataset.index);
+                el.style.display = idx === index ? 'block' : 'none';
+            });
+
+            // Update nav
+            document.querySelectorAll('.qnav-btn').forEach(btn => {
+                const idx = parseInt(btn.dataset.index);
+                btn.classList.toggle('active', idx === index);
+            });
+
+            // Scroll to top of questions
+            document.getElementById('questionsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateExamUI() {
+            if (!examState) return;
+            const { answers, total } = examState;
+            const answered = Object.keys(answers).length;
+
+            // Progress
+            const pct = total > 0 ? (answered / total) * 100 : 0;
+            document.getElementById('examProgressBar').style.width = pct + '%';
+            document.getElementById('examProgressText').textContent = `${answered} / ${total} answered`;
+
+            // Nav buttons
+            document.querySelectorAll('.qnav-btn').forEach(btn => {
+                const idx = parseInt(btn.dataset.index);
+                btn.classList.toggle('answered', answers[idx] !== undefined);
+            });
+
+            // Status labels
+            document.querySelectorAll('.question-block').forEach(el => {
+                const idx = parseInt(el.dataset.index);
+                const status = el.querySelector('.q-status');
+                const saved = answers[idx];
+                if (status) {
+                    status.className = 'q-status' + (saved !== undefined ? ' answered' : '');
+                    status.innerHTML = saved !== undefined ?
+                        '<i class="fas fa-check-circle" style="color:#059669;"></i> Answered' :
+                        '<i class="fas fa-circle" style="color:#94a3b8;"></i> Not answered';
+                }
+            });
+
+            // Save progress
+            saveExamProgress();
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  EXAM PROGRESS (localStorage)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function saveExamProgress() {
+            if (!examState) return;
+            try {
+                const data = {
+                    name: examState.name,
+                    questions: examState.questions,
+                    answers: examState.answers,
+                    total: examState.total,
+                    minutes: examState.minutes,
+                    startTime: examState.startTime,
+                    currentIndex: examState.currentIndex,
+                };
+                localStorage.setItem('examProgress', JSON.stringify(data));
+            } catch (e) { /* ignore */ }
+        }
+
+        function loadExamProgress() {
+            try {
+                const raw = localStorage.getItem('examProgress');
+                if (!raw) return null;
+                const data = JSON.parse(raw);
+                // Validate
+                if (!data.questions || !data.answers || !data.name) return null;
+                return data;
+            } catch (e) { return null; }
+        }
+
+        function clearExamProgress() {
+            localStorage.removeItem('examProgress');
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  TIMER
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function startTimer() {
+            if (!examState) return;
+            const totalSeconds = examState.minutes * 60;
+            const elapsed = Math.floor((Date.now() - examState.startTime) / 1000);
+            let remaining = Math.max(0, totalSeconds - elapsed);
+
+            const timerEl = document.getElementById('examTimer');
+
+            function tick() {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                timerEl.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                timerEl.classList.toggle('warn', remaining <= 60);
+
+                if (remaining <= 0) {
+                    clearInterval(examState.timerInterval);
+                    alert('⏰ Time is up! Your exam will be submitted automatically.');
+                    submitExam();
                     return;
                 }
-                state.selected.push(num);
+                remaining--;
             }
-            updateUI();
+
+            tick();
+            examState.timerInterval = setInterval(tick, 1000);
         }
 
-        function updateSelectedDisplay() {
-            selectedEl.innerHTML = '';
-            if (state.selected.length === 0) {
-                const placeholder = document.createElement('div');
-                placeholder.className = 'placeholder';
-                placeholder.textContent = '— pick up to 10 numbers —';
-                selectedEl.appendChild(placeholder);
-                return;
-            }
-            // show in order selected
-            state.selected.forEach(n => {
-                const span = document.createElement('span');
-                span.className = 'sel-num';
-                span.textContent = n;
-                selectedEl.appendChild(span);
-            });
-        }
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  SUBMIT EXAM
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function submitExam() {
+            if (!examState || examState.submitted) return;
+            if (!confirm('Are you sure you want to submit the exam?')) return;
 
-        function updateUI() {
-            updateSelectedDisplay();
-            renderGrid();
-            balanceDisplay.textContent = formatCurrency(state.balance);
-            myBetsEl.textContent = state.selected.length;
-            betInput.value = state.bet;
-            btnBet.disabled = state.selected.length === 0 || state.isDrawing;
-        }
+            examState.submitted = true;
+            clearInterval(examState.timerInterval);
 
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  BET CONTROLS
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function updateBet(value) {
-            let v = parseInt(value) || 0;
-            if (v < 10) v = 10;
-            if (v > state.balance) v = state.balance;
-            state.bet = v;
-            betInput.value = v;
-        }
+            const { name, questions, answers, total } = examState;
 
-        betInput.addEventListener('change', () => {
-            updateBet(betInput.value);
-        });
-        betInput.addEventListener('input', () => {
-            const v = parseInt(betInput.value) || 0;
-            if (v >= 10 && v <= state.balance) {
-                state.bet = v;
-            }
-        });
-
-        btnX2.addEventListener('click', () => {
-            const newVal = Math.min(state.bet * 2, state.balance);
-            updateBet(newVal);
-        });
-
-        btnMax.addEventListener('click', () => {
-            updateBet(state.balance);
-        });
-
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  DRAW
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        btnBet.addEventListener('click', performDraw);
-
-        function performDraw() {
-            if (state.isDrawing) return;
-            if (state.selected.length === 0) {
-                showToast('Select at least 1 number');
-                return;
-            }
-            if (state.bet < 10) {
-                showToast('Minimum bet is 10');
-                return;
-            }
-            if (state.bet > state.balance) {
-                showToast('Insufficient balance');
-                return;
-            }
-
-            state.isDrawing = true;
-            btnBet.disabled = true;
-            drawStatus.textContent = '● DRAWING...';
-            drawStatus.style.color = '#ffa726';
-
-            // deduct bet
-            state.balance -= state.bet;
-            balanceDisplay.textContent = formatCurrency(state.balance);
-
-            // generate draw
-            const drawNumbers = generateDrawNumbers(10);
-            const selectedCopy = [...state.selected];
-            const matches = selectedCopy.filter(n => drawNumbers.includes(n));
-            const hitNumbers = matches;
-            const missNumbers = selectedCopy.filter(n => !drawNumbers.includes(n));
-
-            const payout = getPayout(matches.length, state.bet);
-            const won = payout > 0;
-
-            if (won) {
-                state.balance += payout;
-                balanceDisplay.textContent = formatCurrency(state.balance);
-            }
-
-            // update draw ID
-            const newId = randomDrawId();
-            state.drawId = newId;
-            currentDrawId.textContent = newId;
-
-            // update time
-            const now = new Date();
-            state.gameTime = now;
-            gameTimeEl.textContent = formatTime(now);
-            headerTimeEl.textContent = formatTime(now);
-
-            // show result on grid
-            renderGrid(hitNumbers, missNumbers);
-
-            // show selected with result
-            selectedEl.innerHTML = '';
-            selectedCopy.forEach(n => {
-                const span = document.createElement('span');
-                span.className = 'sel-num';
-                if (hitNumbers.includes(n)) {
-                    span.style.background = 'linear-gradient(135deg, #66bb6a, #43a047)';
-                } else {
-                    span.style.background = '#3a3a5a';
-                    span.style.color = '#7a7a9a';
-                }
-                span.textContent = n;
-                selectedEl.appendChild(span);
+            // Calculate score
+            let score = 0;
+            const details = [];
+            questions.forEach((q, idx) => {
+                const user = answers[idx] || null;
+                const correct = q.answer;
+                const isCorrect = user === correct;
+                if (isCorrect) score++;
+                details.push({ q, user, correct, isCorrect });
             });
 
-            // add to history
-            const historyEntry = {
-                drawId: newId,
-                numbers: drawNumbers,
-                selected: selectedCopy,
-                matches: matches.length,
-                bet: state.bet,
-                payout: payout,
-                won: won,
-                time: now,
+            const percent = Math.round((score / total) * 100);
+            const status = percent >= 50 ? 'PASS' : 'FAIL';
+
+            // Save result
+            const result = {
+                date: new Date().toISOString(),
+                name: name,
+                score: score,
+                total: total,
+                percent: percent,
+                status: status,
+                details: details,
             };
-            state.drawHistory.unshift(historyEntry);
-            renderHistory();
 
-            // status
-            if (won) {
-                drawStatus.textContent = `✅ WON ${formatCurrency(payout)}`;
-                drawStatus.style.color = '#66bb6a';
-                showToast(`🎉 You won ${formatCurrency(payout)}! (${matches.length} matches)`);
-            } else {
-                drawStatus.textContent = '❌ LOSE';
-                drawStatus.style.color = '#ef5350';
-                showToast(`😔 No matches. Better luck next time!`);
-            }
+            results.unshift(result);
+            saveResults();
 
-            // clear selection after a moment
-            setTimeout(() => {
-                state.selected = [];
-                state.isDrawing = false;
-                drawStatus.textContent = '● WAIT';
-                drawStatus.style.color = '#ffa726';
-                btnBet.disabled = false;
-                // reset grid
-                renderGrid();
-                updateSelectedDisplay();
-                myBetsEl.textContent = '0';
-                // update bet if needed
-                if (state.bet > state.balance) {
-                    updateBet(state.balance);
-                }
-                balanceDisplay.textContent = formatCurrency(state.balance);
-            }, 2500);
+            // Clear progress
+            clearExamProgress();
+
+            // Show results
+            showResults(result);
+
+            // Refresh dashboard stats
+            refreshDashboard();
         }
 
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  HISTORY
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function renderHistory() {
-            if (state.drawHistory.length === 0) {
-                historyList.innerHTML = '<div class="history-empty">No draws yet — place your bet!</div>';
-                historyCount.textContent = '0 draws';
-                return;
-            }
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  SHOW RESULTS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function showResults(result) {
+            navigateTo('results');
 
-            let html = '';
-            state.drawHistory.forEach((entry, idx) => {
-                const statusClass = entry.won ? 'win' : 'lose';
-                const statusText = entry.won ? `+${formatCurrency(entry.payout)}` : '−';
-                const timeStr = formatTime(entry.time);
+            document.getElementById('resultCandidate').innerHTML = `Candidate: <strong>${escHtml(result.name)}</strong>`;
+            document.getElementById('resultScore').textContent = `${result.score} / ${result.total}`;
+            const pctEl = document.getElementById('resultPercent');
+            pctEl.textContent = result.percent + '%';
+            pctEl.className = 'percent-big ' + (result.status === 'PASS' ? 'pass' : 'fail');
 
-                html += `
-                        <div class="history-item">
-                            <div class="h-draw">#${entry.drawId.slice(-6)}</div>
-                            <div class="h-nums">
-                                ${entry.numbers.map(n => {
-                                    const isHighlight = entry.selected.includes(n);
-                                    return `<span class="h-num ${isHighlight ? 'highlight' : ''}">${n}</span>`;
-                                }).join('')}
-                            </div>
-                            <div class="h-status ${statusClass}">${statusText}</div>
+            const badge = document.getElementById('resultBadge');
+            badge.textContent = result.status === 'PASS' ? '✅ PASSED' : '❌ FAILED';
+            badge.className = 'result-badge ' + (result.status === 'PASS' ? 'pass' : 'fail');
+
+            // Certificate
+            const certContainer = document.getElementById('resultCertificate');
+            if (result.status === 'PASS') {
+                const certId = getCertificateId(result.name, result.date);
+                const perf = result.percent >= 90 ? '🏆 Excellent' :
+                    result.percent >= 75 ? '🌟 Very Good' :
+                    result.percent >= 60 ? '👍 Good' : '📚 Satisfactory';
+                const dateStr = new Date(result.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long',
+                    day: 'numeric' });
+
+                certContainer.innerHTML = `
+                    <div class="certificate" id="printCertificate">
+                        <div class="seal">🏛️</div>
+                        <h1>CERTIFICATE OF COMPLETION</h1>
+                        <p style="font-size:16px;color:#64748b;margin:4px 0;">Civil Service Practice Examination</p>
+                        <div style="margin:20px 0 12px;">
+                            <p style="font-size:14px;color:#64748b;margin:0;">This certifies that</p>
+                            <div class="recipient">${escHtml(result.name)}</div>
+                            <p style="font-size:14px;color:#64748b;margin:4px 0;">has successfully completed the examination</p>
                         </div>
-                    `;
-            });
-
-            historyList.innerHTML = html;
-            historyCount.textContent = `${state.drawHistory.length} draws`;
-
-            // scroll to top
-            const container = document.getElementById('historyContainer');
-            container.scrollTop = 0;
-        }
-
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  TOAST
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        let toastTimer = null;
-
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            el.innerHTML = msg;
-            el.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.remove('show');
-            }, 3000);
-        }
-
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  CLOCK
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function updateClock() {
-            const now = new Date();
-            headerTimeEl.textContent = formatTime(now);
-        }
-        setInterval(updateClock, 1000);
-
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        //  INIT
-        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-        function init() {
-            // seed some history for demo
-            for (let i = 0; i < 6; i++) {
-                const nums = generateDrawNumbers(10);
-                const sel = nums.slice(0, 3 + Math.floor(Math.random() * 4));
-                const matches = sel.filter(n => nums.includes(n));
-                const bet = 100 + Math.floor(Math.random() * 300);
-                const payout = getPayout(matches.length, bet);
-                state.drawHistory.push({
-                    drawId: randomDrawId(),
-                    numbers: nums,
-                    selected: sel,
-                    matches: matches.length,
-                    bet: bet,
-                    payout: payout,
-                    won: payout > 0,
-                    time: new Date(Date.now() - i * 60000 - Math.random() * 30000),
-                });
+                        <div class="score-display">${result.score} / ${result.total}</div>
+                        <div style="font-size:22px;font-weight:700;color:#059669;">${result.percent}% &middot; PASSED</div>
+                        <div style="margin:14px 0;">
+                            <p><strong><i class="fas fa-calendar-alt"></i> Date:</strong> ${dateStr}</p>
+                            <p><strong><i class="fas fa-star"></i> Performance:</strong> ${perf}</p>
+                        </div>
+                        <div class="sig-line">
+                            <div><div class="line"></div><div>Examination Officer</div></div>
+                            <div><div class="line"></div><div>Date</div></div>
+                        </div>
+                        <div class="footer">
+                            <p>This certificate is issued electronically and verifies the completion of the Civil Service Practice Examination.</p>
+                            <div class="cert-id"><i class="fas fa-id-card"></i> Certificate ID: ${certId}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                certContainer.innerHTML = '';
             }
-            state.balance = 1000;
-            state.bet = 200;
-            state.selected = [];
-            updateUI();
-            renderHistory();
-            gameTimeEl.textContent = formatTime(new Date());
-            headerTimeEl.textContent = formatTime(new Date());
-            currentDrawId.textContent = state.drawId;
 
-            // tab switching (just UI)
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.addEventListener('click', function() {
-                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
+            // Review
+            const reviewContainer = document.getElementById('resultReview');
+            let html = '';
+            result.details.forEach((d, idx) => {
+                const isCorrect = d.isCorrect;
+                const userLetter = d.user || '—';
+                const correctLetter = d.correct;
+                const letters = ['a', 'b', 'c', 'd'];
+                html += `<div class="review-item">
+                    <div class="q">${idx+1}. ${escHtml(d.q.q)}</div>
+                    <div class="opts">`;
+                letters.forEach(letter => {
+                    const isUser = userLetter === letter;
+                    const isCorrectAns = correctLetter === letter;
+                    let cls = '';
+                    if (isCorrectAns) cls = 'correct';
+                    if (isUser && !isCorrectAns) cls = 'wrong';
+                    const mark = isCorrectAns ? '✓' : (isUser ? '✗' : '');
+                    html += `<div class="opt ${cls}">
+                        <span class="mark">${letter})</span> ${escHtml(d.q.options[letter])}
+                        ${mark ? ' <strong>' + mark + '</strong>' : ''}
+                        ${isUser && isCorrectAns ? ' ✅' : ''}
+                    </div>`;
                 });
+                html += `</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:4px;">
+                        ${isCorrect ? '✅ Correct' : '❌ Incorrect'} &middot; Your answer: ${userLetter !== '—' ? userLetter+')' : 'Not answered'} &middot; Correct: ${correctLetter+')'}
+                    </div>
+                </div>`;
             });
+            reviewContainer.innerHTML = html;
+
+            // Show print button
+            document.getElementById('resultPrintBtn').style.display = 'inline-flex';
         }
 
-        init();
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  HISTORY
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function refreshHistory() {
+            const container = document.getElementById('historyContent');
+            if (results.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-inbox"></i><h3>No History</h3><p>Take an exam to start tracking your progress.</p></div>`;
+            } else {
+                container.innerHTML = renderResultsTable(results);
+            }
+
+            // Progress summary
+            const summary = document.getElementById('progressSummaryContent');
+            if (results.length === 0) {
+                summary.innerHTML = `<p class="muted">Take exams to see your progress.</p>`;
+            } else {
+                const total = results.length;
+                const passed = results.filter(r => r.status === 'PASS').length;
+                const avg = results.reduce((s, r) => s + r.percent, 0) / total;
+                const best = Math.max(...results.map(r => r.percent));
+                const worst = Math.min(...results.map(r => r.percent));
+
+                // Group by name
+                const nameMap = {};
+                results.forEach(r => {
+                    if (!nameMap[r.name]) nameMap[r.name] = [];
+                    nameMap[r.name].push(r);
+                });
+
+                let html = `<div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+                    <div class="stat-card stat-blue"><div class="stat-info"><span class="stat-number">${total}</span><span class="stat-label">Total Exams</span></div></div>
+                    <div class="stat-card stat-green"><div class="stat-info"><span class="stat-number">${passed}</span><span class="stat-label">Passed</span></div></div>
+                    <div class="stat-card stat-gold"><div class="stat-info"><span class="stat-number">${Math.round(avg)}%</span><span class="stat-label">Average</span></div></div>
+                    <div class="stat-card stat-purple"><div class="stat-info"><span class="stat-number">${best}%</span><span class="stat-label">Best</span></div></div>
+                </div>`;
+
+                // Per-user progress
+                html += `<div style="margin-top:12px;"><h4 style="font-size:14px;margin-bottom:6px;">Per Candidate</h4><div class="progress-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">`;
+                Object.keys(nameMap).forEach(name => {
+                    const exams = nameMap[name];
+                    const avgP = Math.round(exams.reduce((s, r) => s + r.percent, 0) / exams.length);
+                    const bestP = Math.max(...exams.map(r => r.percent));
+                    const latest = exams[0];
+                    html += `<div style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e8edf2;text-align:center;">
+                        <div style="font-weight:700;color:#1a2332;">${escHtml(name)}</div>
+                        <div style="font-size:20px;font-weight:800;color:#2563eb;">${avgP}%</div>
+                        <div style="font-size:11px;color:#64748b;">Avg (${exams.length} exams)</div>
+                        <div style="font-size:12px;color:#64748b;margin-top:4px;">Best: ${bestP}% · Latest: ${latest.percent}%</div>
+                        <div style="margin-top:6px;background:#e8edf2;border-radius:4px;height:4px;overflow:hidden;">
+                            <div style="background:${avgP>=50?'#059669':'#dc2626'};height:100%;width:${avgP}%;"></div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div></div>`;
+                summary.innerHTML = html;
+            }
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  SEARCH
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function refreshSearch() {
+            const input = document.getElementById('searchInput');
+            const term = input.value.trim();
+            if (term) {
+                performSearch(term);
+            } else {
+                document.getElementById('searchResults').innerHTML =
+                    `<div class="empty-state"><i class="fas fa-search"></i><h3>Search for a Candidate</h3><p>Enter a name above to find their exam history.</p></div>`;
+                renderAllRecent();
+            }
+        }
+
+        function performSearch(term) {
+            const filtered = results.filter(r => r.name.toLowerCase().includes(term.toLowerCase()));
+            const container = document.getElementById('searchResults');
+            if (filtered.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-user-slash"></i><h3>No Results Found</h3><p>Try a different name.</p></div>`;
+            } else {
+                let html = `<div style="margin-bottom:8px;"><strong>${filtered.length}</strong> result(s) for "<strong>${escHtml(term)}</strong>"</div>`;
+                html += renderResultsTable(filtered);
+
+                // Stats
+                const avg = Math.round(filtered.reduce((s, r) => s + r.percent, 0) / filtered.length);
+                const passed = filtered.filter(r => r.status === 'PASS').length;
+                html += `<div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#64748b;">
+                    <span><strong>Avg Score:</strong> ${avg}%</span>
+                    <span><strong>Pass Rate:</strong> ${Math.round((passed/filtered.length)*100)}%</span>
+                    <span><strong>Total Exams:</strong> ${filtered.length}</span>
+                </div>`;
+                container.innerHTML = html;
+            }
+        }
+
+        function renderAllRecent() {
+            const container = document.getElementById('allRecentResults');
+            if (results.length === 0) {
+                container.innerHTML = `<p class="muted">No results yet. Take an exam to see results here!</p>`;
+            } else {
+                container.innerHTML = renderResultsTable(results.slice(0, 20));
+            }
+        }
+
+        // ─── Search events ───
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const term = document.getElementById('searchInput').value.trim();
+            if (term) performSearch(term);
+            else refreshSearch();
+        });
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+
+        document.getElementById('searchClearBtn').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            refreshSearch();
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  NAV EVENTS
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.querySelectorAll('.nav-links button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                navigateTo(this.dataset.view);
+            });
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  KEYBOARD NAV (exam)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('viewExam').classList.contains('hidden')) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                const current = examState?.currentIndex;
+                if (current !== undefined && current < examState.total - 1) {
+                    goToQuestion(current + 1);
+                    e.preventDefault();
+                }
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                const current = examState?.currentIndex;
+                if (current !== undefined && current > 0) {
+                    goToQuestion(current - 1);
+                    e.preventDefault();
+                }
+            }
+        });
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  AUTO-RESUME EXAM (if in progress)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function checkForResume() {
+            const saved = loadExamProgress();
+            if (saved) {
+                // Check if the saved exam is still valid (not too old)
+                const elapsed = (Date.now() - saved.startTime) / 1000;
+                const maxSecs = saved.minutes * 60;
+                if (elapsed < maxSecs + 60) {
+                    // Resume
+                    examState = {
+                        name: saved.name,
+                        questions: saved.questions,
+                        answers: saved.answers || {},
+                        total: saved.total,
+                        minutes: saved.minutes,
+                        startTime: saved.startTime,
+                        currentIndex: saved.currentIndex || 0,
+                        timerInterval: null,
+                        submitted: false,
+                    };
+                    navigateTo('exam');
+                    renderExam();
+                    startTimer();
+                    return true;
+                } else {
+                    // Expired - clear it
+                    clearExamProgress();
+                }
+            }
+            return false;
+        }
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  INIT
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        loadResults();
+
+        // Check if we should resume an exam
+        const resumed = checkForResume();
+
+        if (!resumed) {
+            // Show dashboard
+            navigateTo('dashboard');
+        }
+
+        // Handle beforeunload to save exam progress
+        window.addEventListener('beforeunload', function() {
+            if (examState && !examState.submitted) {
+                saveExamProgress();
+            }
+        });
+
+        // Auto-save exam progress every 10s
+        setInterval(() => {
+            if (examState && !examState.submitted) {
+                saveExamProgress();
+            }
+        }, 10000);
+
+        console.log('✅ Civil Service Exam System loaded.');
+        console.log(`📚 ${QUESTION_BANK.length} questions loaded.`);
+        console.log(`📊 ${results.length} results in storage.`);
+
+        // ─── Exam nav buttons (Prev/Next/Submit) ───
+        document.getElementById('examPrevBtn').addEventListener('click', function() {
+            if (examState && examState.currentIndex > 0) {
+                goToQuestion(examState.currentIndex - 1);
+            }
+        });
+
+        document.getElementById('examNextBtn').addEventListener('click', function() {
+            if (examState && examState.currentIndex < examState.total - 1) {
+                goToQuestion(examState.currentIndex + 1);
+            }
+        });
+
+        document.getElementById('examSubmitBtn').addEventListener('click', submitExam);
+
+        // ─── Print certificate styling ───
+        const printStyle = document.createElement('style');
+        printStyle.textContent = `
+            @media print {
+                body { background: #fff !important; padding: 10px !important; }
+                .nav-bar, .nav-links, .btn-group, #resultPrintBtn, .result-hero .btn-group,
+                .result-hero .btn, #viewResults .card .btn-group, .btn { display: none !important; }
+                .certificate { border: 8px double #1a2332 !important; margin: 0 !important; box-shadow: none !important; }
+                .result-hero { box-shadow: none !important; border: 1px solid #e8edf2; }
+                #viewResults .card { box-shadow: none !important; border: 1px solid #e8edf2; }
+                .app { max-width: 100% !important; }
+                .card { break-inside: avoid; }
+                #resultCertificate { break-after: avoid; }
+            }
+        `;
+        document.head.appendChild(printStyle);
+
+        console.log('✅ Exam system ready.');
     </script>
 
 </body>
