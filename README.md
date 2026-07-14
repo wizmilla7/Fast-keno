@@ -1,2 +1,2 @@
-# Fast-keno
-Play to win
+# start exam
+start
